@@ -23,6 +23,8 @@ Claude-Code-Game-Studios-*/
 # Fab / Quixel assets and other large art: not for Git without the owner's OK
 Content/Megascans/
 Content/Fab/
+# the title film, 52 MB: Tools/film.sh makes it again, or ask the owner
+Content/Movies/
 # meshes that Tools/Art makes again in minutes; the imported versions are in Content
 ArtSource/Generated/
 ArtSource/Generated2/*.glb

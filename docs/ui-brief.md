@@ -2,7 +2,7 @@
 
 Improve the menu and HUD that exist. If `docs/ui-reference/index.html` appears, match it. Otherwise the style below, and one home screen mockup before anything else.
 
-**State:** the [mockup](ui-mockup/home.html) is made and waits for the owner's yes. The control bugs are fixed, see [controls.md](controls.md). Everything else below is OPEN.
+**State:** built on 2026-12-26 after the owner approved the [mockup](ui-mockup/home.html). Results are in [TESTING.md](../TESTING.md). Still OPEN: trackpad, gamepad and sound judged by the owner, and which key replaces Ctrl, see [controls.md](controls.md).
 
 - **Style:** dark charcoal, off-white text, one amber accent, a little cool blue. Thin lines, soft panels, smooth transitions, hover and click sounds. The same fonts and spacing everywhere.
 - **Home:** ALTITUDE, tagline, then Play, Drones, Settings, Controls, Quit. Play opens mission cards with picture, description and best score, then the choice of drone and weather. Nothing cut off. Check 1280x720, 1920x1080 and the owner's Mac in full screen, 3024x1964 with a notch.

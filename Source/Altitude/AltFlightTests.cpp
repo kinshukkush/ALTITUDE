@@ -1,6 +1,7 @@
 #include "AltFlightModel.h"
 #include "AltInput.h"
 #include "AltSave.h"
+#include "Kismet/GameplayStatics.h"
 #include "Misc/AutomationTest.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
@@ -164,6 +165,13 @@ bool FAltBindTest::RunTest(const FString&)
 	TestTrue(TEXT("the other aircraft keeps its key"), Rebind(EAltAct::RollLeft, EKeys::Z, S, From) && Is(EAltAct::Zoom, EKeys::Z)); TestFalse(TEXT("a fixed second key cannot be taken"), Rebind(EAltAct::Camera, EKeys::P, S, From));
 	TestTrue(TEXT("pad buttons change apart from keys"), Rebind(EAltAct::Down, EKeys::Gamepad_RightShoulder, S, From) && Is(EAltAct::Up, EKeys::Gamepad_LeftShoulder) && Is(EAltAct::Down, EKeys::V)); TestFalse(TEXT("a stick is not a button"), Rebind(EAltAct::Down, EKeys::Gamepad_LeftX, S, From));
 	S->MouseSense = 2; S->bInvertPitch = true; Load(S); TestTrue(TEXT("all of it comes back from the saved file"), Is(EAltAct::Down, EKeys::V) && Is(EAltAct::Camera, EKeys::N) && Is(EAltAct::Up, EKeys::Gamepad_LeftShoulder) && Tuning().Mouse == 2 && Tuning().bInvertPitch);
+	S->MouseSense = 0; S->PadSense = 9; Load(S); TestTrue(TEXT("sensitivity is clamped to a safe range"), Tuning().Mouse == 0.2f && Tuning().Pad == 2.0f);
 	Reset(S); Load(NewObject<UAltSave>()); TestTrue(TEXT("reset brings the usual keys back"), Is(EAltAct::Down, EKeys::X) && Is(EAltAct::Camera, EKeys::C) && !Tuning().bInvertPitch); return true;
+}
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAltSettingsTest, "Altitude.Save.SettingsAreKept", AltFlags)
+bool FAltSettingsTest::RunTest(const FString&)
+{
+	const FString Slot(TEXT("AltitudeTest")); UAltSave* S = NewObject<UAltSave>(); S->VolMusic = 0.35f; S->VolMaster = 0.8f; S->VolFx = 0.5f; S->VolVoice = 0; S->bHints = false; S->bMotion = false; S->bVSync = false; S->FpsLimit = 90; S->PictureRows = 1080; S->MouseSense = 1.4f; S->bInvertPitch = true; S->Keys.Add("Down", EKeys::V); S->Pads.Add("Up", EKeys::Gamepad_LeftThumbstick); S->Store(Slot);
+	const UAltSave* L = UAltSave::Load(Slot); TestTrue(TEXT("volumes"), L->VolMusic == 0.35f && L->VolMaster == 0.8f && L->VolFx == 0.5f && L->VolVoice == 0); TestTrue(TEXT("switches"), !L->bHints && !L->bMotion && !L->bVSync && L->bInvertPitch); TestTrue(TEXT("numbers"), L->FpsLimit == 90 && L->PictureRows == 1080 && L->MouseSense == 1.4f); TestTrue(TEXT("keys"), L->Keys.FindRef("Down") == EKeys::V && L->Pads.FindRef("Up") == EKeys::Gamepad_LeftThumbstick); UGameplayStatics::DeleteGameInSlot(Slot, 0); return true;
 }
 #endif

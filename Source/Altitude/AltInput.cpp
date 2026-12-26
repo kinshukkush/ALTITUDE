@@ -19,8 +19,8 @@ const TArray<FAltBind>& AltInput::Defaults()
 		{ "Up", TEXT("Go up"), EAltFor::Gun, K::SpaceBar, No, K::Gamepad_RightShoulder }, { "Down", TEXT("Go down"), EAltFor::Gun, K::X, K::LeftControl, K::Gamepad_LeftShoulder },
 		{ "AimLeft", TEXT("Aim left"), EAltFor::Gun, K::Q, K::Left, No }, { "AimRight", TEXT("Aim right"), EAltFor::Gun, K::E, K::Right, No }, { "AimUp", TEXT("Aim up"), EAltFor::Gun, K::Up, No, No }, { "AimDown", TEXT("Aim down"), EAltFor::Gun, K::Down, No, No },
 		{ "Fire", TEXT("Guns"), EAltFor::Gun, K::LeftMouseButton, K::J, K::Gamepad_RightTrigger }, { "Rocket", TEXT("Rocket"), EAltFor::Gun, K::RightMouseButton, K::K, K::Gamepad_FaceButton_Bottom }, { "Zoom", TEXT("Zoom"), EAltFor::Gun, K::Z, No, K::Gamepad_LeftTrigger },
-		{ "Camera", TEXT("Camera"), EAltFor::Both, K::C, No, K::Gamepad_FaceButton_Top }, { "Assist", TEXT("Assist on or off"), EAltFor::Both, K::M, No, K::Gamepad_FaceButton_Left }, { "NightVision", TEXT("Night vision"), EAltFor::Both, K::N, No, K::Gamepad_DPad_Up }, { "Lamp", TEXT("Lamp"), EAltFor::Both, K::L, No, K::Gamepad_DPad_Down },
-		{ "ChangeDrone", TEXT("Change drone, free flight only"), EAltFor::Both, K::Tab, No, K::Gamepad_DPad_Left }, { "Restart", TEXT("Restart"), EAltFor::Both, K::R, No, K::Gamepad_Special_Left }, { "Pause", TEXT("Pause or back"), EAltFor::Both, K::Escape, K::P, K::Gamepad_Special_Right }, { "Skip", TEXT("Skip the replay"), EAltFor::Both, K::SpaceBar, No, K::Gamepad_FaceButton_Bottom } };
+		{ "Camera", TEXT("Camera"), EAltFor::Both, K::C, No, K::Gamepad_FaceButton_Top }, { "Assist", TEXT("Flight assist"), EAltFor::Both, K::M, No, K::Gamepad_FaceButton_Left }, { "NightVision", TEXT("Night vision"), EAltFor::Both, K::N, No, K::Gamepad_DPad_Up }, { "Lamp", TEXT("Lamp"), EAltFor::Both, K::L, No, K::Gamepad_DPad_Down },
+		{ "ChangeDrone", TEXT("Change drone"), EAltFor::Both, K::Tab, No, K::Gamepad_DPad_Left }, { "Hints", TEXT("Key hints"), EAltFor::Both, K::H, No, K::Gamepad_DPad_Right }, { "Restart", TEXT("Restart"), EAltFor::Both, K::R, No, K::Gamepad_Special_Left }, { "Pause", TEXT("Pause or back"), EAltFor::Both, K::Escape, K::P, K::Gamepad_Special_Right }, { "Skip", TEXT("Skip the replay"), EAltFor::Both, K::SpaceBar, No, K::Gamepad_FaceButton_Bottom } };
 	check(T.Num() == int32(EAltAct::Count)); return T;
 }
 static TArray<FAltBind>& Now() { static TArray<FAltBind> T = AltInput::Defaults(); return T; }
@@ -28,7 +28,7 @@ const FAltBind& AltInput::Of(EAltAct A) { return Now()[int32(A)]; }
 FAltTuning& AltInput::Tuning() { static FAltTuning T; return T; }
 void AltInput::Load(const UAltSave* S)
 {
-	Now() = Defaults(); if (!S) return; Tuning() = { S->MouseSense, S->PadSense, S->bInvertPitch };
+	Now() = Defaults(); if (!S) return; Tuning() = { FMath::Clamp(S->MouseSense, 0.2f, 2.0f), FMath::Clamp(S->PadSense, 0.2f, 2.0f), S->bInvertPitch };
 	for (FAltBind& B : Now()) { if (const FKey* K = S->Keys.Find(B.Id); K && K->IsValid()) B.Key = *K; if (const FKey* K = S->Pads.Find(B.Id); K && K->IsValid()) B.Pad = *K; }
 }
 // Two controls clash only if they work on the same aircraft.

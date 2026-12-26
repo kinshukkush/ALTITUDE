@@ -153,7 +153,7 @@ void AAltDirector::Clear()
 	for (AAltPlanet* P : Planets) if (P) P->Destroy();
 	Planets.Empty(); Waves.Empty(); Rumble = 0; LastImpactAt = -100;
 	for (AActor* A : Hidden) if (A) { A->SetActorHiddenInGame(false); A->SetActorEnableCollision(true); }
-	Hidden.Empty(); if (Debris) Debris->Destroy(); if (GetWorld()) Debris = GetWorld()->SpawnActor<AAltDebris>();
+	Hidden.Empty(); if (Debris) Debris->Destroy(); if (GetWorld()) { Debris = GetWorld()->SpawnActor<AAltDebris>(); Debris->Preload(); }
 }
 
 const AAltPlanet* AAltDirector::Nearest(double* Out) const

@@ -2,7 +2,9 @@
 
 ## Open
 - **Trackpad, mouse and gamepad were only tested by injected events,** never by hand. The strength of the mouse on the wing is a first guess.
-- **Sensitivity, inverted pitch and changed keys have no page yet.** They work and are saved, but only the code can set them.
+- **Ctrl with an arrow key changes the desktop on a Mac,** so Ctrl is a bad key for going down or slowing down. The owner decides which key replaces it, see [docs/controls.md](docs/controls.md).
+- **The title film is not in Git.** It is 52 MB, in `Content/Movies`. Without it the title shows a still picture. `Tools/film.sh` makes it again.
+- **Music and menu sounds were measured, not listened to.** The owner should judge them.
 - **Explosions still dip.** On High the slowest 1% of frames run at 47 to 53 fps. The fort under constant fire is right at 60 on average, with nothing to spare.
 - **Large rubble passes through the added cliffs** and lands on the mountain behind them. That is on purpose, see [HANDOFF.md](HANDOFF.md).
 - **Some cliff bands look too straight** from close by, above all on the Massif's middle slope.
@@ -23,9 +25,17 @@
 - **The app is 3.2 GB,** the DMG 2.7 GB. Nobody has tried to shrink them.
 - **A fresh copy from GitHub does not run by itself.** The Fab files are missing on purpose. `Tools/fab.sh check` lists them.
 - **No Blueprint layer.** All wiring is in C++.
+- **Muted one-shot 3D sounds still spawn silently:** `S_Impact` in `AltAudio.cpp` and `AltArms::SoundAt` still call `PlaySoundAtLocation` at `0.001f` when `Fx == 0`.
+- **`BackSpace` is hardcoded as Back in menus (`AAltGameMode::Key`),** so rebinding a control to `BackSpace` will still navigate back while a menu is open.
+- **No `docs/AUDIT.md` in repo:** the 2026-12-26 audit plan is stored in the session artifact (`error-audit-and-plan.md`).
+- **Low/high-speed, chase/nose, and zoomed mouse sensitivity** were verified by config/math (`bEnableFOVScaling=False`, `bEnableMouseSmoothing=False`) and simulated input, NOT by a real trackpad.
 - `project.yaml` came from the studio template and is not set up for this project.
 
 ## Traps for developers
+- The game module is built file by file (`bUseUnity = false`). Joined together, the Mac headers and the game use the same names.
+- Loose files that are not Unreal assets, such as `Content/UI`, need their own line in `Config/DefaultGame.ini`, or the packaged game has no fonts.
+- Text on the HUD canvas needs a normal `UFont` as well as the Slate font. Without it nothing is drawn, and nothing complains.
+- A video that loops by itself stops for a moment. `FAltFilm` uses two players that take turns.
 - Unreal hands over the right stick with its up and down swapped. Read sticks only through `AltInput::Stick`.
 - Key presses are lost without a real window: with `-nullrhi` the viewport has no size. `Tools/keys.sh` uses a hidden window.
 - Unreal gives keys to the focused widget, and a click can leave none. Keys that must always work go through `AAltGameMode::Key`.

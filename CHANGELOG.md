@@ -1,5 +1,29 @@
 # Changelog
 
+## Unreleased, 2026-12-26, new menus
+Not committed yet.
+- All menus are new, after the approved mockup: missions, briefing with choice of drone and weather, drones, settings, controls, pause, aircraft lost, mission complete. The font is Saira, with its licence in the game.
+- The title has a moving background: a 50-second film from the real game with both drones, guns, rockets, explosions, two moon strikes and a falling peak. It starts again without a stop.
+- Menu music, sounds for moving and choosing, and far-off sound for the film. All made here.
+- Settings page: quality, resolution, window or full screen, VSync, frame limit, motion on or off, four volumes, two sensitivities, inverted pitch, flight assist, key hints. All of it is saved.
+- Controls page: every key and gamepad button can be changed.
+- In flight: a bar with the keys for this drone, hidden with H or D-pad right. It shows gamepad buttons once a gamepad is used. A panel with the goal, and an amber marker that points to it.
+- The home page names the maker, with links to email, LinkedIn and GitHub.
+- `Tools/ui.sh` opens every page and looks for cut-off or overlapping text. `Tools/film.sh` makes the film again.
+
+Fixed:
+- Up from "Play" jumped to the links in the corner, and the links could not be reached with Right.
+- Bright moments of the film made the name and links unreadable.
+- Disabled options on the briefing and Drones pages (locked drone, locked weather on Night Raid, unaffordable parts) now render clearly faded, show a default cursor instead of a hand, play the denied sound (`S_UiBack`), shake/pulse briefly, and show a fading red error message instead of silently playing the confirm sound.
+- Disabled Drone part cards check affordability live on press so stale previous-frame state cannot block a purchase right after earning points.
+- Turned off Unreal mouse smoothing and FOV scaling in `Config/DefaultInput.ini` so mouse/trackpad steering follows the sensitivity slider linearly without lag, speed-based drift, or double scaling when zoomed on the gun drone.
+- Made X/Y mouse sensitivity symmetric on both drones, fixed Delta Wing pitch initialization clamp (`±0.60` instead of `±0.30`), clamped saved sensitivity values to `[0.2, 2.0]` in `AltInput::Load`, fixed Settings slider arrow step increments, aligned `AltSave.h` comment with the slider range, focused the game viewport when entering flight, and added a subtle guide line on the Delta Wing mouse steering ring.
+- Fixed Gun Drone hovering heading bug on the HUD (compass, wind arrow, and objective pointer now follow `AimYaw` instead of near-zero velocity).
+- Removed hardcoded `(F)` from the Sensor Pod objective text, removed a redundant double ground raycast in `AltMission.cpp`, skipped muted one-shot 2D sounds in `AltAudio.cpp`, and called `Debris->Preload()` after `AAltDirector::Clear()`.
+- Updated `README.md` with a looping gameplay GIF (`docs/pictures/background.gif`, `960×540`, 9.0 s, 8.6 MB) right after `# ALTITUDE`, tightened the README to link out to the other notes.
+- Clamped the Delta Wing mouse steering ring on-screen and replaced the thick black-bordered guide line with a subtle amber hairline only when cleanly on screen.
+- Locked menu option error messages now use high-contrast off-white text on a tinted pill with a red accent bar (not just red text) and explain both why an option is locked and how to unlock or switch to it.
+
 ## 0.3.1, 2026-12-26, controls
 - The delta wing can be steered with mouse or trackpad: swipe, and it flies to an amber ring.
 - Esc pauses and resumes everywhere, also during a crash and its replay, and goes one page back in menus. P does the same. On a gamepad Menu does it, and B goes back in menus.

@@ -1,34 +1,27 @@
 # ALTITUDE
 
+![ALTITUDE gameplay loop](docs/pictures/background.gif)
+
 High-altitude flight. Zero room for error.
 
-![Floating mountains above a sea of cloud](docs/pictures/world.jpg)
+A realistic macOS flight game built with Unreal Engine 5.8. Fly a delta-wing drone (and a hovering gun drone in the Dark Ruins) between floating mountains as small moons smash into the peaks.
 
-A realistic flight game for Mac. You fly a delta-wing drone between mountains that float above a sea of cloud. Small moons drift in and smash into the peaks. Dodge the rock, use the wind, watch the battery and the radio, and get home in one piece.
+*Animated preview cut from the 50-second in-game title film (`Content/Movies/title.mp4`, generated with `Tools/film.sh`). GitHub strips `<video>` tags pointing to local files, so a looping GIF is used here.*
 
 ## Play
-Open the DMG and drag ALTITUDE to Applications. To make the DMG, run `BUILD=1 Tools/dmg.sh`. For Windows and other details see [docs/installers.md](docs/installers.md).
+Open the DMG and drag `ALTITUDE.app` to Applications. Build the DMG locally with `BUILD=1 Tools/dmg.sh`. Details and Windows scripts: [docs/installers.md](docs/installers.md).
 
-| | Keyboard, mouse, trackpad | Gamepad |
-| --- | --- | --- |
-| Steer the wing | swipe, or A D and W S (S is nose up) | right stick |
-| Throttle | Shift, Ctrl | left stick |
-| Fly the gun drone | W A S D, Space up, X down | left stick, RB up, LB down |
-| Aim, guns, rocket | swipe, left click, right click | right stick, RT, A |
-| Pause, resume, back | Esc or P | Menu |
+- **Controls:** mouse/trackpad or keyboard/gamepad — every control is rebindable in-game on the **Controls** page. Full table and macOS `Ctrl`+arrow note: [docs/controls.md](docs/controls.md).
+- **Content:** free flight + 6 missions, two drones, 5 weather modes, floating archipelago with a fly-through tunnel (`L_Archipelago3`), Dark Ruins, Saira menus with a seamless title film, in-flight hints (`H`), and 5 earned drone parts.
 
-All of them: [docs/controls.md](docs/controls.md).
+## Build and test
+Needs macOS, Unreal Engine 5.8 (`UE_ROOT` or `.ue_root`), and Xcode. Fab assets are not in Git — run `Tools/fab.sh check` to list missing files.
 
-## What is in it
-- Free flight and six missions: ring run, scan the ruin, sensor pod, rescue beacon, collapsing peak, night raid.
-- A tunnel through a mountain, a peak with a hole in it, and floating stones to weave through.
-- A gun drone that takes over at the Dark Ruins, with guns, rockets and night vision.
-- Clear, fog, snowstorm, dusk and night.
-- Near-miss points, crash replay, best times, and five drone parts earned by flying. Nothing costs money.
+```bash
+Tools/build.sh
+Tools/test.sh
+Tools/ui.sh
+Tools/keys.sh
+```
 
-## Build it yourself
-Needs a Mac, Unreal Engine 5.8 and Xcode. Set `UE_ROOT` to the engine folder, or write that path in a file called `.ue_root`. Then see [TESTING.md](TESTING.md) for the commands.
-
-The Fab files are not in this repository, because they are not ours to pass on. Without them the game does not look or run as it should. `Tools/fab.sh check` lists what is missing, and [docs/installers.md](docs/installers.md) says how to carry them to another computer.
-
-More: [ASSETS.md](ASSETS.md), [TESTING.md](TESTING.md), [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
+More: [ASSETS.md](ASSETS.md) · [TESTING.md](TESTING.md) · [KNOWN_ISSUES.md](KNOWN_ISSUES.md) · [CHANGELOG.md](CHANGELOG.md) · [docs/ui-brief.md](docs/ui-brief.md)

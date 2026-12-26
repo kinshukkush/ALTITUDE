@@ -9,6 +9,9 @@
 | `Source/Altitude/AltMission` | mission goals |
 | `Source/Altitude/AltGameMode` | game flow, quality levels, scripted tests |
 | `Source/Altitude/AltHUD`, `AltMenu`, `AltAudio`, `AltWeather`, `AltSave` | as named |
+| `Source/Altitude/AltUi` | colours, fonts, the title film player and the drawing helper that all menus use |
+| `Source/Altitude/AltFilm` | scripted scenes that film the title, take the menu pictures and test pages, window, sound and loop |
+| `Content/UI`, `Content/Movies` | fonts with licence, menu pictures; the title film, not in Git |
 | `Source/Altitude/AltArms`, `AltFort`, `AltRuins`, `AltFx` | weapons and fire, breakable fort and targets, the Dark Ruins, effects |
 | `ArtSource/Ruins` | which sample pieces are used, and where the ruins stand |
 | `DarkRuinsMegascansSample`, `gundrone` | the owner's originals. Read only |
@@ -33,7 +36,11 @@ Tools/views.sh mine                         # ten pictures from fixed places, in
 New island shapes come from `Tools/Art/islands.py` and are imported by `world2.py`.
 
 ## Decisions made
+- The title background is a video, not a live scene. A live scene with that much fire would take most of the graphics chip just for a menu. While the menu is open the 3D world is not drawn.
+- All menus are one hand-drawn Slate widget in C++. That keeps one look, one way of moving with keys and gamepad, and lets a test see every word on every page.
+- Resolution in full screen changes how finely the world is drawn; the text stays sharp. In a window it changes the window.
 - The wing follows a ring in the sky under mouse or trackpad, not a virtual stick, because a swipe is short and a turn is long. With assist off it is a stick.
+- Mouse/trackpad steering (2026-12-26): `bEnableMouseSmoothing` `True→False`, `bEnableFOVScaling` `True→False`; Wing/Gun scale `0.038/0.030→0.036` (before `AxisConfig=0.07`, i.e. `0.00252 rad/px`); Wing init clamp `±0.30→±0.60`; Manual stick `0.055→0.042` & decay `2.4→1.6`; Gun zoom `0.35` (double-scaled by FOV) `→0.45` (single scale); `AltInput::Load` clamps to `[0.2, 2.0]`; slider step `0.0556→0.05/1.8`. One setting (`Mouse and trackpad`) controls both drones.
 - The DMG in the release is in two parts. GitHub allows 2 GB for a file, and cutting a quarter of the rock detail only for that was not worth it.
 - The Megascans rock comes from the Dark Ruins sample the owner already has, so nothing new had to be downloaded. Moss and snow surfaces are mixed in the material, because the sample has none that fit.
 - Cliffs are sunk half into the mountain and overlap. Standing free, they looked like boxes glued on.

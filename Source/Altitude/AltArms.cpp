@@ -81,7 +81,7 @@ void AAltArms::Begin()
 }
 void AAltArms::SoundAt(const TCHAR* N, const FVector& At, double Vol, double Pitch)
 {
-	if (!Audio || Audio->bQuiet || !Drone) return; const FVector P = At * 100; const float Late = FVector::Dist(P, Drone->GetActorLocation()) / 100 / 330; USoundBase* S = Audio->Find(N); if (!S) return;
+	if (!Audio || Audio->bQuiet || !Drone) return; const FVector P = At * 100; const float Late = FVector::Dist(P, Drone->GetActorLocation()) / 100 / 330; USoundBase* S = Audio->Find(N); if (!S) return; AAltAudio::Note(this, N, Vol, Late); Vol = FMath::Max(0.001, Vol * AAltAudio::Fx);
 	if (Late < 0.03f) { UGameplayStatics::PlaySoundAtLocation(this, S, P, Vol, Pitch, 0, Near); return; }
 	FTimerHandle H; TWeakObjectPtr<AAltArms> W(this); TWeakObjectPtr<USoundBase> Ws(S); GetWorldTimerManager().SetTimer(H, [W, Ws, P, Vol, Pitch] { if (W.IsValid() && Ws.IsValid()) UGameplayStatics::PlaySoundAtLocation(W.Get(), Ws.Get(), P, Vol, Pitch, 0, W->Near); }, Late, false);
 }
@@ -200,7 +200,7 @@ void AAltArms::TendFires(float Dt)
 		const bool bShade = I < 1 && bNight && !F.On.IsValid(); /* each shadowed fire costs 1.5 ms */ if (I < 2) ShadeAt[I] = F.At;
 		const FVector Spot = (F.At + FVector(bShade ? 0 : 0.12 * FMath::PerlinNoise1D(T * 0.9), bShade ? 0 : 0.12 * FMath::PerlinNoise1D(T * 1.1 + 9), F.Size * 1.5)) * 100; if (!L->GetComponentLocation().Equals(Spot, 0.1)) L->SetWorldLocation(Spot); if (const float Reach = Drone && Drone->bIndoors ? 1200 : 2400; L->AttenuationRadius != Reach) L->SetAttenuationRadius(Reach); L->SetIntensity((bNight ? 420 : 2200) * FMath::Square(F.Size + 0.45) * Fl * FMath::Clamp((F.Die - Now) / 3, 0.f, 1.f)); if (L->CastShadows != bShade) L->SetCastShadows(bShade);
 	}
-	if (Order.Num()) { const FFire& F = Burning[Order[0].Value]; FireSound->SetWorldLocation(F.At * 100); } FireSound->SetVolumeMultiplier(FMath::Max(0.001f, Audio && !Audio->bQuiet && Order.Num() ? 0.9f : 0.f));
+	if (Order.Num()) { const FFire& F = Burning[Order[0].Value]; FireSound->SetWorldLocation(F.At * 100); } FireSound->SetVolumeMultiplier(FMath::Max(0.001f, Audio && !Audio->bQuiet && Order.Num() ? 0.9f * AAltAudio::Fx : 0.f));
 	for (int32 I = Flashes.Num() - 1; I >= 0; --I) { FFlash& F = Flashes[I]; const float A = (Now - F.Born) / F.Life; if (A >= 1) { F.L->DestroyComponent(); Flashes.RemoveAt(I); } else F.L->SetIntensity(F.Peak * FMath::Pow(1 - A, 3.f)); }
 }
 void AAltArms::Tick(float Dt) { Super::Tick(Dt); Dt = FMath::Min(Dt, 0.1f); Shoot(Dt); FlyRounds(Dt); FlyRockets(Dt); TendFires(Dt); }

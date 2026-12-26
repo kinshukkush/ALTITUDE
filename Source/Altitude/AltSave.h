@@ -19,9 +19,18 @@ public:
 	UPROPERTY() int32 Craft = 0; // for free flight: 0 delta wing, 1 gun drone
 	UPROPERTY() TMap<FName, FKey> Keys; // only what the player changed, by control
 	UPROPERTY() TMap<FName, FKey> Pads;
-	UPROPERTY() float MouseSense = 1; // 0.2 to 3
+	UPROPERTY() float MouseSense = 1; // 0.2 to 2
 	UPROPERTY() float PadSense = 1;
 	UPROPERTY() bool bInvertPitch = false;
+	UPROPERTY() bool bHints = true; // the keys at the bottom of the screen in flight
+	UPROPERTY() bool bMotion = true; // the film behind the menu
+	UPROPERTY() bool bVSync = true;
+	UPROPERTY() int32 FpsLimit = 0; // 0 is no limit
+	UPROPERTY() int32 PictureRows = 0; // how finely the 3D picture is drawn in full screen, in rows; 0 is all of them
+	UPROPERTY() float VolMaster = 1;
+	UPROPERTY() float VolMusic = 0.7f;
+	UPROPERTY() float VolFx = 1;
+	UPROPERTY() float VolVoice = 1;
 	static UAltSave* Load(const FString& Slot = TEXT("Altitude"));
 	void Store(const FString& Slot = TEXT("Altitude"));
 	bool Record(FName Mission, float Seconds, int32 Score); // true when it beats the old time

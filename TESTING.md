@@ -4,13 +4,17 @@ Words used: PASSED, FAILED, BLOCKED, NOT TESTED. A scripted test that never prin
 
 ## Commands
 ```bash
-Tools/test.sh                                   # 12 rule and physics tests
+Tools/test.sh                                   # 14 rule and physics tests
 Tools/logic.sh fly flow                         # flight, crash, replay, pause, results, lost signal
 Tools/logic.sh mission1 mission2 mission3          # then mission4 mission5 mission6; at most three at once
 Tools/logic.sh ruins ruinsnight zone                # Dark Ruins by day and night, the automatic change of aircraft
 Tools/logic.sh guns gunsnight                       # gun drone at the stone fort
 Tools/logic.sh tunnel                               # autopilot through the hole in the Crag
 Tools/keys.sh                                       # every key, button and stick, both drones, all missions; "Tools/keys.sh app" in the packaged game
+Tools/ui.sh                                         # every menu page at three sizes: cut-off or overlapping text, pictures; APP=1 for the packaged game
+Tools/play.sh -RenderOffscreen -ForceRes -nosound -AltTest=loop   # is there a stop or jump where the title film starts again
+Tools/play.sh -AltTest=window                       # window, full screen, resolution, frame limit on the real screen; it changes the saved window settings
+Tools/play.sh -RenderOffscreen -ForceRes -AltTest=sound           # records the game's sound; read it with Tools/Art/listen.py
 Tools/play.sh -RenderOffscreen -ForceRes -AltTest=sink   # going down along the Night Raid with four key combinations
 Tools/perf.sh "label|"                              # speed at true 1080p; T=perfgun for the fort, T=perfruins for the cave, Q=1 for Medium
 Tools/play.sh -AltTest=crash                    # one crash in seven pictures
@@ -19,6 +23,40 @@ Tools/play.sh -AltTest=menu                     # title and hangar pictures
 LIMIT=70 Tools/app.sh -RenderOffscreen -ForceRes -AltTest=perf -AltQuality=1 -NoVSync "-ExecCmds=t.MaxFPS 0"
 ```
 Pictures go to `Saved/AltTests`. Fly a mission several times with `TAG=_a`, `TAG=_b` and so on: gusts and the beacon's place are random, so one pass proves little. Run speed tests alone.
+
+## Results, 2026-12-26, new menus, not released
+"Packaged" is the Development app from `Tools/package.sh Development`. The last change after the full key test only softened the shading behind the name; pages, menu keys, `flow` and speed were tested again after it.
+
+| Check | Result |
+| --- | --- |
+| Every control on both drones in all missions, and every menu page by keys, gamepad and mouse, packaged | PASSED, 542 of 542 |
+| Menu pages by keys, gamepad and mouse, packaged, final build | PASSED, 77 of 77 |
+| Cut-off, overlapping or too wide text, packaged, at 1280x720, 1920x1080 and 3024x1898 | PASSED, no faults |
+| Fonts, font licence, pictures and film inside the packaged app | PASSED. The film shows 0.15 to 0.17 s after the menu opens |
+| Title film starting again, two rounds, from source | PASSED: no black frame, no jump, longest stop 2 frames of a 60 fps screen, which is normal for a 30 fps film |
+| Contrast of the name and links over the film, first 16 s of the menu | PASSED: worst 8.9 and 6.1 to 1. Before the fix it was calculated at 2.2 and 1.0 |
+| Window sizes, full screen, coarser picture, frame limit of 30, VSync, on the real screen, from source | PASSED, 7 of 7. The first run FAILED twice: it offered a size that changed nothing, now fixed, and the test expected too large a screen |
+| Menu speed with VSync, on the real screen | 120 fps |
+| Each volume slider, measured from the recorded sound, from source | PASSED: music, effects and "everything" each go silent or quieter alone. The warning voice was NOT TESTED |
+| Rule and physics tests | PASSED, 14 of 14 |
+| `fly`, `tunnel`, missions 1 to 6, `ruins`, `ruinsnight`, `zone`, `guns`, `gunsnight`, from source | PASSED |
+| `flow`, packaged | PASSED, 14 of 14 |
+| Speed on High, packaged, 1920x1080 | flight 64 and 65 fps, slowest 1% at 49; ruins 62 fps, slowest 1% at 44 |
+| Ctrl with the arrow keys on macOS | conflict, read from the system settings, see [docs/controls.md](docs/controls.md) |
+
+## Results, 2026-12-26, disabled options, mouse sensitivity and audit fixes (source)
+| Check | Result |
+| --- | --- |
+| Build (`Tools/build.sh`) | PASSED (5.3 s final incremental build) |
+| Unit tests (`Tools/test.sh`, incl. sensitivity clamping) | PASSED, 14 of 14 |
+| Full key/mouse/stick/menu suite (`Tools/keys.sh`, all missions 0–6, 0g, menus, locked wing click) | PASSED, 543 of 543 |
+| Menu layout & visual check (`Tools/ui.sh 720 1280 720 1080 1920 1080 mac 3024 1898`) | PASSED, 0 faults across all 30 page checks |
+| Repository check (`Tools/repo_check.sh`) | PASSED, 1374 files |
+| Real trackpad / mouse / gamepad feel (low/high speed, chase/nose, zoomed) | NOT TESTED (simulated input does not count) |
+| Packaged app rebuild (`Packaged/Development/ALTITUDE.app`) | NOT TESTED |
+| Trackpad, mouse, gamepad, sound by ear, by a person | NOT TESTED |
+| The three links on the home page opening a browser | NOT TESTED, so that no page opens by itself |
+| Shipping build, DMG, Windows with the new menus | NOT TESTED |
 
 ## Results, 2026-12-26, version 0.3.1, controls
 | Check | Result |

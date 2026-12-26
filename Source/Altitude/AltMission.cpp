@@ -23,7 +23,7 @@ const FAltMissionInfo& AltMissionInfo(EAltMission M)
 		{ "SensorPod", TEXT("Deliver a sensor pod"), TEXT("Drop the pod on the marked shelf of the Massif. Speed carries it forward."), 0.25 },
 		{ "Rescue", TEXT("Rescue beacon"), TEXT("A climber is down somewhere near the Arch. Follow the beacon and circle it."), 0.35 },
 		{ "Collapse", TEXT("Collapsing peak"), TEXT("Read the gauge on the Spire, then get out before the summit comes down."), 0.45 },
-		{ "NightRaid", TEXT("Night raid"), TEXT("Fly the gun drone into the Dark Ruins after dark and destroy the four power cores."), 0 } };
+		{ "NightRaid", TEXT("Night raid"), TEXT("Take the gun drone into the Dark Ruins at night and destroy four power cores."), 0 } };
 	return I[FMath::Clamp(int32(M), 0, 6)];
 }
 bool AltGoal::Crossed(const FVector& A, const FVector& B, const FVector& G, const FVector& Dir, double R)
@@ -67,11 +67,11 @@ void AAltMission::Begin(EAltMission M, AAltDrone* D, AAltDirector* Dir, const FV
 		for (int32 I = -8; I <= 8; ++I) for (int32 K = -8; K <= 8; ++K)
 		{
 			const FVector C = Ground(I * 75, K * 75); if (C.Z > 190) continue; double Lo = C.Z, Hi = C.Z; for (int32 A = 0; A < 6; ++A) { const FVector P = Ground(C.X + FMath::Cos(A * PI / 3) * 32, C.Y + FMath::Sin(A * PI / 3) * 32); Lo = FMath::Min(Lo, P.Z); Hi = FMath::Max(Hi, P.Z); }
-			double Near = 0; for (int32 A = 0; A < 6; ++A) Near = FMath::Max(Near, Ground(C.X + FMath::Cos(A * PI / 3) * 170, C.Y + FMath::Sin(A * PI / 3) * 170).Z - C.Z == 200 - C.Z ? 0.0 : Ground(C.X + FMath::Cos(A * PI / 3) * 170, C.Y + FMath::Sin(A * PI / 3) * 170).Z - C.Z);
+			double Near = 0; for (int32 A = 0; A < 6; ++A) { const double Gz = Ground(C.X + FMath::Cos(A * PI / 3) * 170, C.Y + FMath::Sin(A * PI / 3) * 170).Z; if (FMath::Abs(Gz - 200.0) > 0.01) Near = FMath::Max(Near, Gz - C.Z); }
 			const double Score = Hi - Lo + FMath::Max(0.0, Near - 40) * 0.4; if (Score < Flat) { Flat = Score; Best = C; }
 		}
 		UE_LOG(LogAlt, Display, TEXT("Drop shelf at (%.0f %.0f %.0f), unevenness %.1f m"), Best.X, Best.Y, Best.Z, Flat);
-		Goals.Add({ EAltGoal::Drop, Best, FVector::UpVector, 35, TEXT("Release the pod over the shelf (F)") }); Goals.Add(Back); break;
+		Goals.Add({ EAltGoal::Drop, Best, FVector::UpVector, 35, TEXT("Release the pod over the shelf") }); Goals.Add(Back); break;
 	}
 	case EAltMission::Rescue:
 	{

@@ -16,7 +16,11 @@
 | App icon and DMG picture | `ArtSource/Icon`, `Build` | made here by `Tools/Art/icon.py` | the project's own |
 | Uncut Grass, Grass And Rubble, Grassy Soil (Quixel Megascans) | `Content/Fab` | Fab, downloaded by the owner | OPEN: believed Fab Standard Licence, confirm on the Fab pages |
 | Black Locust saplings | `Content/Fab`, not used in the level | Fab, downloaded by the owner | OPEN: same |
-| Saira typeface | `Website` and `docs/ui-mockup`, loaded from Google Fonts; not in the game yet | [Google Fonts](https://fonts.google.com/specimen/Saira) | SIL Open Font License |
+| Saira typeface, "Copyright 2020 The Saira Project Authors" | `ArtSource/Fonts/Saira` as downloaded; five fixed cuts in `Content/UI/Fonts`, made by `Tools/Art/fonts.py`; also on the website and in the mockup | [Google Fonts](https://fonts.google.com/specimen/Saira), downloaded with the owner's yes | SIL Open Font License 1.1. The licence, `OFL.txt`, lies beside the fonts and ships with the game |
+| Title film, 50 seconds | `Content/Movies/title.mp4`, 52 MB, not in Git | filmed in the game itself by `Tools/film.sh` | the project's own; it shows both drones and the Dark Ruins sample's rock, so their open licences count here too |
+| README looping gameplay GIF | `docs/pictures/background.gif`, 8.6 MB (`960×540`, 9.0 s, 8 fps) | cut from `Content/Movies/title.mp4` with `ffmpeg` | as the title film |
+| Pictures on the mission cards, weather and Drones page | `Content/UI/Pictures` | taken in the game by `Tools/film.sh pictures` | as the film |
+| Menu music, menu sounds, far-off sound of the film | `ArtSource/Audio/S_Music`, `S_Ui*`, `S_Title` | made here by `Tools/Art/music.py` and `film_cut.py` | the project's own |
 | Snow normal map | `ArtSource/Made` | made here | the project's own |
 | rock_face_03, aerial_grass_rock, coast_sand_rocks_02 textures | `ArtSource/PolyHaven`, `Content/World/Textures` | [Poly Haven](https://polyhaven.com/a/rock_face_03) | CC0 1.0 |
 | Sound effects | `ArtSource/Audio/S_*.wav` | made here by `Tools/Art/sounds.py` | the project's own |

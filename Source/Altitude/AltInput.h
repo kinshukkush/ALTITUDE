@@ -8,7 +8,7 @@ enum class EAltAct : uint8
 {
 	RollLeft, RollRight, NoseDown, NoseUp, RudderLeft, RudderRight, Faster, Slower, DropPod,
 	Forward, Back, SlideLeft, SlideRight, Up, Down, AimLeft, AimRight, AimUp, AimDown, Fire, Rocket, Zoom,
-	Camera, Assist, NightVision, Lamp, ChangeDrone, Restart, Pause, Skip, Count
+	Camera, Assist, NightVision, Lamp, ChangeDrone, Hints, Restart, Pause, Skip, Count
 };
 enum class EAltFor : uint8 { Wing, Gun, Both };
 struct FAltBind { FName Id; const TCHAR* Name; EAltFor For; FKey Key, Alt, Pad; }; // Key and Pad can be changed by the player; Alt is a fixed second key
