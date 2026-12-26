@@ -1,0 +1,47 @@
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+# Unreal's own notes go here too; only our icons are kept
+Build/*
+!Build/Windows/
+Build/Windows/*
+!Build/Windows/Application.ico
+!Build/Mac/
+Build/Mac/*
+!Build/Mac/Resources/
+Build/Mac/Resources/*
+!Build/Mac/Resources/Assets.xcassets/
+Packaged/
+__pycache__/
+.DS_Store
+*.blend1
+*.xcworkspace
+*.xcodeproj
+# the studio template as downloaded; the parts in use are in .claude and docs
+Claude-Code-Game-Studios-*/
+# Fab / Quixel assets and other large art: not for Git without the owner's OK
+Content/Megascans/
+Content/Fab/
+# meshes that Tools/Art makes again in minutes; the imported versions are in Content
+ArtSource/Generated/
+ArtSource/Generated2/*.glb
+.claude/settings.local.json
+project.local.yaml
+
+# where Unreal is on this computer
+.ue_root
+
+# Fab sample project, 25 GB: may be used in the game, not shared as files
+/DarkRuinsMegascansSample/
+/Content/MS/
+/Content/CustomAssets/
+/Content/Smart/
+/Content/Materials/
+/Content/Textures/
+/Content/StarterContent/
+/Content/MSPresets/
+
+# scratch levels for looking at one thing at a time
+/Content/Developers/
+/Content/Collections/

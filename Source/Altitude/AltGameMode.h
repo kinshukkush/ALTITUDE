@@ -1,0 +1,31 @@
+#pragma once
+#include "CoreMinimal.h"
+#include "GameFramework/GameModeBase.h"
+#include "AltMission.h"
+#include "AltPlanet.h"
+#include "AltWeather.h"
+#include "AltGameMode.generated.h"
+class AAltDrone; class AAltArms; class AAltAudio; class UAltSave; class SAltMenu; class ACameraActor;
+enum class EAltState : uint8 { Menu, Flying, Paused, Lost, Result };
+
+UCLASS()
+class ALTITUDE_API AAltGameMode : public AGameModeBase
+{
+	GENERATED_BODY()
+public:
+	AAltGameMode();
+	virtual void StartPlay() override; virtual void Tick(float Dt) override; virtual void EndPlay(const EEndPlayReason::Type R) override;
+	void ShowMenu(); void StartMission(EAltMission M); void Restart(); void Pause(bool bOn); void SetWeather(EAltWeather W); void SetQuality(int32 Q);
+	UPROPERTY() TObjectPtr<AAltDrone> Drone; UPROPERTY() TObjectPtr<AAltDirector> Director; UPROPERTY() TObjectPtr<AAltMission> Mission; UPROPERTY() TObjectPtr<AAltWeather> Sky; UPROPERTY() TObjectPtr<AAltAudio> Audio; UPROPERTY() TObjectPtr<UAltSave> Save; UPROPERTY() TObjectPtr<AAltArms> Arms;
+	EAltState State = EAltState::Menu; EAltMission Mission_ = EAltMission::FreeFlight; EAltWeather Weather_ = EAltWeather::Clear;
+	bool bWon = false, bRecord = false; float LastTime = 0; int32 LastPoints = 0;
+private:
+	UFUNCTION() void Crashed(float Speed);
+	void Wreck(); void ClearWreck(); UPROPERTY() TArray<TObjectPtr<class UStaticMeshComponent>> WreckBits; UPROPERTY() TObjectPtr<class UNiagaraComponent> Smoke;
+	void Swap(bool bGun, bool bByHand); void RunGuns(float Dt); void RunZone(float Dt); void RunRuins(float Dt); FVector InRuins(double X, double Y, double Z) const; bool Follow(const TArray<FVector>& Way, int32& At, double Near = 3); void Raid(float Dt); FTransform FortStart(double Away, double Up, bool bRaid = false) const; const class AAltFort* NearFort() const; int32 Smashed() const; bool bInside = false;
+	void Finish(bool bWin); void Menu(int32 Page); void CloseMenu(); void Fit();
+	void RunTest(float Dt); void RunViews(float Dt); void RunFlow(float Dt); void Autopilot(const FVector& ToM, double Throttle); void Shot(const FString& Name); void Say(const FString& What);
+	TArray<TArray<double>> Views; UPROPERTY() TObjectPtr<ACameraActor> Eye; TSharedPtr<SAltMenu> Shown;
+	void KeepPace(float Dt); float Drawn = 72, GpuMs = 0, PaceClock = 0; double DrawnSum = 0; int32 DrawnN = 0;
+	FTransform Start; FString Test; float Clock = 0, SinceCrash = -1; int32 Stage = 0; TArray<float> Frames;
+};
