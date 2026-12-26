@@ -1,0 +1,1477 @@
+{
+ "/Game/MS/3D/Beach_Boulder_uisjbbis/SM_Beach_Boulder_uisjbbis_01_N1": {
+  "lo": [
+   -59.7,
+   -38.7,
+   -1.8
+  ],
+  "hi": [
+   59.6,
+   39.6,
+   50.6
+  ],
+  "nanite": true,
+  "fall": 4372,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Beach_Boulder_uisjbbis/MI_Beach_Boulder_uisjbbis",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Beach_Boulder_uisjbbis/T_Beach_Boulder_uisjbbis_D",
+     "Normal": "/Game/MS/3D/Beach_Boulder_uisjbbis/T_Beach_Boulder_uisjbbis_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Beach_Boulder_uisjbbis/T_BeachBoulder_uisjbbis_DpR"
+    }
+   }
+  ],
+  "face": [
+   -0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "/Game/MS/3D/Beach_Boulder_ukopdins/SM_Beach_Boulder_ukopdins_01_N1": {
+  "lo": [
+   -136.5,
+   -113.6,
+   -2.4
+  ],
+  "hi": [
+   136.7,
+   113.5,
+   87.0
+  ],
+  "nanite": true,
+  "fall": 19973,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Beach_Boulder_ukopdins/MI_Beach_Boulder_ukopdins_01",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Beach_Boulder_ukopdins/T_Beach_Boulder_ukopdins_D",
+     "Normal": "/Game/MS/3D/Beach_Boulder_ukopdins/T_Beach_Boulder_ukopdins_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Beach_Boulder_ukopdins/T_BeachBoulder_ukopdins_DpRF"
+    }
+   }
+  ],
+  "face": [
+   0.0,
+   -0.0,
+   0.484
+  ]
+ },
+ "/Game/MS/3D/Beach_Boulder_ukopeess/SM_Beach_Boulder_ukopeess_01_N1": {
+  "lo": [
+   -90.1,
+   -91.9,
+   -10.1
+  ],
+  "hi": [
+   90.1,
+   91.9,
+   94.5
+  ],
+  "nanite": true,
+  "fall": 4464,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Beach_Boulder_ukopeess/MI_Beach_Boulder_ukopeess",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Beach_Boulder_ukopeess/T_Beach_Boulder_ukopeess_D",
+     "Normal": "/Game/MS/3D/Beach_Boulder_ukopeess/T_Beach_Boulder_ukopeess_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Beach_Boulder_ukopeess/T_BeachBoulder_ukopeess_DpR"
+    }
+   }
+  ],
+  "face": [
+   -0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "/Game/MS/3D/Beach_Boulder_ukopeijs/SM_Beach_Boulder_ukopeijs_01_N1": {
+  "lo": [
+   -96.7,
+   -92.3,
+   -13.2
+  ],
+  "hi": [
+   99.5,
+   76.4,
+   106.0
+  ],
+  "nanite": true,
+  "fall": 3504,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Beach_Boulder_ukopeijs/MI_Beach_Boulder_ukopeijs",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Beach_Boulder_ukopeijs/T_Beach_Boulder_ukopeijs_D",
+     "Normal": "/Game/MS/3D/Beach_Boulder_ukopeijs/T_Beach_Boulder_ukopeijs_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Beach_Boulder_ukopeijs/T_BeachBoulder_ukopeijs_DpRF"
+    }
+   }
+  ],
+  "face": [
+   -0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "/Game/MS/3D/Beach_Rock_wenobjws/SM_Beach_Rock_wenobjws_01_N1": {
+  "lo": [
+   -29.9,
+   -35.8,
+   -6.6
+  ],
+  "hi": [
+   35.9,
+   19.3,
+   29.5
+  ],
+  "nanite": true,
+  "fall": 1504,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Beach_Rock_wenobjws/MI_Beach_Rock_wenobjws",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Beach_Rock_wenobjws/T_Beach_Rock_wenobjws_D",
+     "Normal": "/Game/MS/3D/Beach_Rock_wenobjws/T_Beach_Rock_wenobjws_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Beach_Rock_wenobjws/T_BeachRock_wenobjws_DpR"
+    }
+   }
+  ],
+  "face": [
+   0.0,
+   0.0,
+   -0.0
+  ]
+ },
+ "/Game/MS/3D/Cracked_Nordic_Beach_Cliff_ulypfbkqa/SM_Cracked_Nordic_Beach_Cliff_ulypfbkqa_01_N1": {
+  "lo": [
+   -156.9,
+   -283.1,
+   -0.5
+  ],
+  "hi": [
+   166.0,
+   285.1,
+   101.7
+  ],
+  "nanite": true,
+  "fall": 5635,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Cracked_Nordic_Beach_Cliff_ulypfbkqa/MI_Cracked_Nordic_Beach_Cliff_ulypfbkqa",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Cracked_Nordic_Beach_Cliff_ulypfbkqa/T_Cracked_Nordic_Beach_Cliff_ulypfbkqa_D",
+     "Normal": "/Game/MS/3D/Cracked_Nordic_Beach_Cliff_ulypfbkqa/T_Cracked_Nordic_Beach_Cliff_ulypfbkqa_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Cracked_Nordic_Beach_Cliff_ulypfbkqa/T_CrackedNordicBeachCliff_ulypfbkqa_DpR"
+    }
+   }
+  ],
+  "face": [
+   -0.0,
+   0.0,
+   0.489
+  ]
+ },
+ "/Game/MS/3D/Huge_Nordic_Coastal_Cliff_ulkiejkva/SM_Huge_Nordic_Coastal_Cliff_ulkiejkva_01_N1": {
+  "lo": [
+   -152.1,
+   -325.2,
+   -8.3
+  ],
+  "hi": [
+   142.2,
+   326.5,
+   215.1
+  ],
+  "nanite": true,
+  "fall": 13469,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Huge_Nordic_Coastal_Cliff_ulkiejkva/MI_Huge_Nordic_Coastal_Cliff_ulkiejkva_Beach",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Huge_Nordic_Coastal_Cliff_ulkiejkva/T_Huge_Nordic_Coastal_Cliff_ulkiejkva_D",
+     "Normal": "/Game/MS/3D/Huge_Nordic_Coastal_Cliff_ulkiejkva/T_Huge_Nordic_Coastal_Cliff_ulkiejkva_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Huge_Nordic_Coastal_Cliff_ulkiejkva/T_HugeNordicCoastalCliff_ulkiejkva_DpRF"
+    }
+   }
+  ],
+  "face": [
+   0.27,
+   -0.105,
+   0.399
+  ]
+ },
+ "/Game/MS/3D/Huge_Nordic_Coastal_Cliff_venrdcgga/Smart/SM_venrdcgga_RM_N1": {
+  "lo": [
+   -685.0,
+   -427.9,
+   -15.5
+  ],
+  "hi": [
+   688.9,
+   416.1,
+   875.5
+  ],
+  "nanite": true,
+  "fall": 15766,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Huge_Nordic_Coastal_Cliff_venrdcgga/Smart/MI_venrdcgga_RM",
+    "base": "/Game/Smart/Materials/MasterMaterials/Assets/M_Smart_Master_02",
+    "tx": {
+     "Unique_Mask": "/Game/MS/3D/Huge_Nordic_Coastal_Cliff_venrdcgga/Smart/T_venrdcgga_RGBM",
+     "Unique_BaseColor": "/Game/MS/3D/Huge_Nordic_Coastal_Cliff_venrdcgga/Smart/T_venrdcgga_C",
+     "Unique_Normal": "/Game/MS/3D/Huge_Nordic_Coastal_Cliff_venrdcgga/Smart/T_venrdcgga_NRH",
+     "0 - Detail Texture": "/Game/Textures/Detail/WesternDesert_Rock_Smooth_01_NCH",
+     "1 - Detail Texture": "/Game/Textures/Detail/T_Rock_Smooth_01_NCH",
+     "2 - Detail Texture": "/Game/Textures/Detail/T_Rock_Coarse_02_NCH",
+     "3 - Detail Texture": "/Game/Textures/Detail/WesternDesert_Rock_Smooth_02_NCH",
+     "4 - Detail Texture": "/Game/Textures/Detail/WesternDesert_Rock_Ground_Coarse_04_NCH",
+     "WhiteSpotsMask": "/Game/Smart/Materials/MasterMaterials/Textures/T_WhiteSpots_Test_03",
+     "Large Scale Rock Texture Sample 01": "/Game/Textures/Detail/T_WesternDesert_Cliff_01_NCH",
+     "Large Scale Rock Texture Sample 02": "/Game/Textures/Detail/T_WesternDesert_Cliff_02_NCH"
+    }
+   }
+  ],
+  "face": [
+   -0.001,
+   -0.0,
+   0.255
+  ]
+ },
+ "/Game/MS/3D/Icelandic_Rock_Assembly_tdbmcflda/SM_Icelandic_Rock_Assembly_tdbmcflda_N1": {
+  "lo": [
+   -105.2,
+   -79.1,
+   -2.2
+  ],
+  "hi": [
+   113.8,
+   73.1,
+   18.1
+  ],
+  "nanite": true,
+  "fall": 3779,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Icelandic_Rock_Assembly_tdbmcflda/MI_Icelandic_Rock_Assembly_tdbmcflda",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Icelandic_Rock_Assembly_tdbmcflda/T_Icelandic_Rock_Assembly_tdbmcflda_D",
+     "Normal": "/Game/MS/3D/Icelandic_Rock_Assembly_tdbmcflda/T_Icelandic_Rock_Assembly_tdbmcflda_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Icelandic_Rock_Assembly_tdbmcflda/T_IcelandicRockAssembly_tdbmcflda_DpR"
+    }
+   }
+  ],
+  "face": [
+   -0.0,
+   -0.0,
+   0.809
+  ]
+ },
+ "/Game/MS/3D/Icelandic_Rock_Plates_skxfS/SM_Icelandic_Rock_Plates_skxfS_N1": {
+  "lo": [
+   -298.2,
+   -323.9,
+   -2.5
+  ],
+  "hi": [
+   295.8,
+   324.5,
+   101.8
+  ],
+  "nanite": true,
+  "fall": 3981,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Icelandic_Rock_Plates_skxfS/MI_Icelandic_Rock_Plates_skxfS",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Icelandic_Rock_Plates_skxfS/T_Icelandic_Rock_Plates_skxfS_D",
+     "Normal": "/Game/MS/3D/Icelandic_Rock_Plates_skxfS/T_Icelandic_Rock_Plates_skxfS_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Icelandic_Rock_Plates_skxfS/T_IcelandicRockPlates_skxfS_DpR"
+    }
+   }
+  ],
+  "face": [
+   -0.0,
+   -0.0,
+   0.777
+  ]
+ },
+ "/Game/MS/3D/Limestone_Rubble_ubxbejwda/SM_Limestone_Rubble_ubxbejwda_N1": {
+  "lo": [
+   -141.1,
+   -65.6,
+   -16.6
+  ],
+  "hi": [
+   141.8,
+   67.6,
+   16.1
+  ],
+  "nanite": true,
+  "fall": 34310,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Limestone_Rubble_ubxbejwda/MI_Limestone_Rubble_ubxbejwda_01",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Limestone_Rubble_ubxbejwda/T_Limestone_Rubble_ubxbejwda_D",
+     "Normal": "/Game/MS/3D/Limestone_Rubble_ubxbejwda/T_Limestone_Rubble_ubxbejwda_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Limestone_Rubble_ubxbejwda/T_LimestoneRubble_ubxbejwda_DpR"
+    }
+   }
+  ],
+  "face": [
+   -0.005,
+   0.015,
+   0.451
+  ]
+ },
+ "/Game/MS/3D/Limestone_Slab_ubxbadpda/SM_Limestone_Slab_N1": {
+  "lo": [
+   -111.7,
+   -70.3,
+   -2.4
+  ],
+  "hi": [
+   111.8,
+   70.4,
+   82.8
+  ],
+  "nanite": true,
+  "fall": 21810,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Limestone_Slab_ubxbadpda/MI_Limestone_Slab_ubxbadpda",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Limestone_Slab_ubxbadpda/T_Limestone_Slab_ubxbadpda_D",
+     "Normal": "/Game/MS/3D/Limestone_Slab_ubxbadpda/T_Limestone_Slab_ubxbadpda_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Limestone_Slab_ubxbadpda/T_LimestoneSlab_ubxbadpda_DpR"
+    }
+   }
+  ],
+  "face": [
+   -0.0,
+   -0.0,
+   0.0
+  ]
+ },
+ "/Game/MS/3D/Massive_Nordic_Coastal_Cliff_ullqbb1ga/Smart/SM_ullqbb1ga_RM_N1": {
+  "lo": [
+   -793.8,
+   -193.9,
+   -76.9
+  ],
+  "hi": [
+   733.4,
+   618.3,
+   773.3
+  ],
+  "nanite": true,
+  "fall": 15036,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Massive_Nordic_Coastal_Cliff_ullqbb1ga/Smart/MI_ullqbb1ga_RM",
+    "base": "/Game/Smart/Materials/MasterMaterials/Assets/M_Smart_Master_02",
+    "tx": {
+     "Unique_Mask": "/Game/MS/3D/Massive_Nordic_Coastal_Cliff_ullqbb1ga/Smart/T_ullqbb1ga_RGBM",
+     "Unique_BaseColor": "/Game/MS/3D/Massive_Nordic_Coastal_Cliff_ullqbb1ga/Smart/T_ullqbb1ga_C",
+     "Unique_Normal": "/Game/MS/3D/Massive_Nordic_Coastal_Cliff_ullqbb1ga/Smart/T_ullqbb1ga_NRH",
+     "0 - Detail Texture": "/Game/Textures/Detail/WesternDesert_Rock_Smooth_02_NCH",
+     "1 - Detail Texture": "/Game/Textures/Detail/WesternDesert_Rock_FlatSmooth_01_NCH",
+     "2 - Detail Texture": "/Game/Textures/Detail/WesternDesert_Rock_Smooth_02_NCH",
+     "3 - Detail Texture": "/Game/Textures/Detail/WesternDesert_Rock_Smooth_02_NCH",
+     "4 - Detail Texture": "/Game/Smart/Materials/MasterMaterials/Textures/T_Rock_Coarse_01_NCH",
+     "WhiteSpotsMask": "/Game/Smart/Materials/MasterMaterials/Textures/T_WhiteSpots_Test_03",
+     "Large Scale Rock Texture Sample 01": "/Game/Textures/Detail/T_WesternDesert_Cliff_01_NCH",
+     "Large Scale Rock Texture Sample 02": "/Game/Textures/Detail/T_WesternDesert_Cliff_02_NCH"
+    }
+   }
+  ],
+  "face": [
+   -0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "/Game/MS/3D/Massive_Nordic_Coastal_Cliff_vdssailfa/Smart/SM_vdssailfa_RM_N1": {
+  "lo": [
+   -1046.2,
+   -748.6,
+   -34.8
+  ],
+  "hi": [
+   1034.3,
+   753.4,
+   1431.6
+  ],
+  "nanite": true,
+  "fall": 113805,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Massive_Nordic_Coastal_Cliff_vdssailfa/Smart/MI_vdssailfa_Smart",
+    "base": "/Game/Smart/Materials/MasterMaterials/Assets/M_Smart_Master_02",
+    "tx": {
+     "Unique_Mask": "/Game/MS/3D/Massive_Nordic_Coastal_Cliff_vdssailfa/Smart/T_vdssailfa_Substance_RGBM",
+     "Unique_BaseColor": "/Game/MS/3D/Massive_Nordic_Coastal_Cliff_vdssailfa/Smart/T_vdssailfa_Substance_C",
+     "Unique_Normal": "/Game/MS/3D/Massive_Nordic_Coastal_Cliff_vdssailfa/Smart/T_vdssailfa_Substance_NRH",
+     "0 - Detail Texture": "/Game/Textures/Detail/WesternDesert_Rock_Fine_02_NCH",
+     "1 - Detail Texture": "/Game/Textures/Detail/WesternDesert_Rock_Ground_Gravel_01_NCH",
+     "2 - Detail Texture": "/Game/Textures/Detail/T_Rock_Smooth_01_NCH",
+     "3 - Detail Texture": "/Game/Textures/Detail/WesternDesert_Rock_Smooth_02_NCH",
+     "4 - Detail Texture": "/Game/Textures/Detail/WesternDesert_Rock_Rough_02_NCH",
+     "WhiteSpotsMask": "/Game/Smart/Materials/MasterMaterials/Textures/T_WhiteSpots_Test_03",
+     "Large Scale Rock Texture Sample 01": "/Game/Textures/Detail/T_WesternDesert_Cliff_01_NCH",
+     "Large Scale Rock Texture Sample 02": "/Game/Textures/Detail/T_WesternDesert_Cliff_02_NCH"
+    }
+   }
+  ],
+  "face": [
+   0.001,
+   0.0,
+   0.32
+  ]
+ },
+ "/Game/MS/3D/Massive_Nordic_Coastal_Cliff_vefkehbva/SM_Massive_Nordic_Coastal_Cliff_vefkehbva_01_N1": {
+  "lo": [
+   -934.3,
+   -47.4,
+   -4.7
+  ],
+  "hi": [
+   936.1,
+   1556.3,
+   992.0
+  ],
+  "nanite": true,
+  "fall": 17884,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Massive_Nordic_Coastal_Cliff_vefkehbva/MI_Massive_Nordic_Coastal_Cliff_vefkehbva_Inland",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Massive_Nordic_Coastal_Cliff_vefkehbva/T_Massive_Nordic_Coastal_Cliff_vefkehbva_D",
+     "Normal": "/Game/MS/3D/Massive_Nordic_Coastal_Cliff_vefkehbva/T_Massive_Nordic_Coastal_Cliff_vefkehbva_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Massive_Nordic_Coastal_Cliff_vefkehbva/T_Massive_Nordic_Coastal_Cliff_vefkehbva_DpR"
+    }
+   }
+  ],
+  "face": [
+   -0.0,
+   0.211,
+   0.492
+  ]
+ },
+ "/Game/MS/3D/Massive_Nordic_Coastal_Cliff_vffjfgeqx/SM_Massive_Nordic_Coastal_Cliff_vffjfgeqx_N1": {
+  "lo": [
+   -370.7,
+   -316.0,
+   -13.4
+  ],
+  "hi": [
+   265.9,
+   279.8,
+   387.4
+  ],
+  "nanite": true,
+  "fall": 18659,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Massive_Nordic_Coastal_Cliff_vffjfgeqx/MI_Massive_Nordic_Coastal_Cliff_vffjfgeqx_Beach_01",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Massive_Nordic_Coastal_Cliff_vffjfgeqx/T_Massive_Nordic_Coastal_Cliff_vffjfgeqx_D",
+     "Normal": "/Game/MS/3D/Massive_Nordic_Coastal_Cliff_vffjfgeqx/T_Massive_Nordic_Coastal_Cliff_vffjfgeqx_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Massive_Nordic_Coastal_Cliff_vffjfgeqx/T_MassiveNordicCoastalCliff_vffjfgeqx_DpRF"
+    }
+   }
+  ],
+  "face": [
+   -0.001,
+   0.002,
+   0.186
+  ]
+ },
+ "/Game/MS/3D/Nordic_Beach_Boulder_vcyqebjfa/SM_Nordic_Beach_Boulder_vcyqebjfa_N1": {
+  "lo": [
+   -58.9,
+   -47.3,
+   -2.6
+  ],
+  "hi": [
+   58.0,
+   45.1,
+   83.7
+  ],
+  "nanite": true,
+  "fall": 10314,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Nordic_Beach_Boulder_vcyqebjfa/MI_Nordic_Beach_Boulder_vcyqebjfa_Inland",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Nordic_Beach_Boulder_vcyqebjfa/T_Nordic_Beach_Boulder_vcyqebjfa_D",
+     "Normal": "/Game/MS/3D/Nordic_Beach_Boulder_vcyqebjfa/T_Nordic_Beach_Boulder_vcyqebjfa_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Nordic_Beach_Boulder_vcyqebjfa/T_NordicBeachBoulder_vcyqebjfa_DpR"
+    }
+   }
+  ],
+  "face": [
+   -0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "/Game/MS/3D/Nordic_Beach_Rock_Formation_vckqccbga/SM_Nordic_Beach_Rock_Formation_vckqccbga_N1": {
+  "lo": [
+   -826.3,
+   -437.2,
+   -55.7
+  ],
+  "hi": [
+   825.5,
+   465.7,
+   255.8
+  ],
+  "nanite": true,
+  "fall": 22712,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vckqccbga/MI_Nordic_Beach_Rock_Formation_vckqccbga_Beach",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vckqccbga/T_Nordic_Beach_Rock_Formation_vckqccbga_D",
+     "Normal": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vckqccbga/T_Nordic_Beach_Rock_Formation_vckqccbga_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vckqccbga/T_NordicBeachRockFormation_vckqccbga_DpRF"
+    }
+   }
+  ],
+  "face": [
+   0.001,
+   -0.014,
+   0.588
+  ]
+ },
+ "/Game/MS/3D/Nordic_Beach_Rock_Formation_vcsabjbfa/SM_Nordic_Beach_Rock_Formation_vcsabjbfa_N1": {
+  "lo": [
+   -169.6,
+   -133.1,
+   -4.6
+  ],
+  "hi": [
+   168.5,
+   134.3,
+   93.1
+  ],
+  "nanite": true,
+  "fall": 20295,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vcsabjbfa/MI_Nordic_Beach_Rock_Formation_vcsabjbfa_Inland",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vcsabjbfa/T_Nordic_Beach_Rock_Formation_vcsabjbfa_D",
+     "Normal": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vcsabjbfa/T_Nordic_Beach_Rock_Formation_vcsabjbfa_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vcsabjbfa/T_NordicBeachRockFormation_vcsabjbfa_DpRF"
+    }
+   }
+  ],
+  "face": [
+   -0.0,
+   0.006,
+   0.478
+  ]
+ },
+ "/Game/MS/3D/Nordic_Beach_Rock_Formation_vd4iecjva/SM_Nordic_Beach_Rock_Formation_vd4iecjva_N1": {
+  "lo": [
+   -324.5,
+   -270.5,
+   -16.0
+  ],
+  "hi": [
+   298.6,
+   224.4,
+   267.0
+  ],
+  "nanite": true,
+  "fall": 17713,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vd4iecjva/MI_Nordic_Beach_Rock_Formation_vd4iecjva_Inland",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vd4iecjva/T_Nordic_Beach_Rock_Formation_vd4iecjva_D",
+     "Normal": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vd4iecjva/T_Nordic_Beach_Rock_Formation_vd4iecjva_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vd4iecjva/T_NordicBeachRockFormation_vd4iecjva_DpRF"
+    }
+   }
+  ],
+  "face": [
+   0.002,
+   -0.0,
+   0.286
+  ]
+ },
+ "/Game/MS/3D/Nordic_Beach_Rock_Formation_veflbabqx/SM_Nordic_Beach_Rock_Formation_veflbabqx_N1": {
+  "lo": [
+   -213.4,
+   -153.8,
+   -9.3
+  ],
+  "hi": [
+   216.6,
+   165.1,
+   234.4
+  ],
+  "nanite": true,
+  "fall": 19491,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Nordic_Beach_Rock_Formation_veflbabqx/MI_Nordic_Beach_Rock_Formation_veflbabqx_Inland_02",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Nordic_Beach_Rock_Formation_veflbabqx/T_Nordic_Beach_Rock_Formation_veflbabqx_D",
+     "Normal": "/Game/MS/3D/Nordic_Beach_Rock_Formation_veflbabqx/T_Nordic_Beach_Rock_Formation_veflbabqx_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Nordic_Beach_Rock_Formation_veflbabqx/T_NordicBeachRockFormation_veflbabqx_DpRF"
+    }
+   }
+  ],
+  "face": [
+   -0.004,
+   0.006,
+   0.347
+  ]
+ },
+ "/Game/MS/3D/Nordic_Beach_Rock_Formation_vewjdajqx/SM_Nordic_Beach_Rock_Formation_vewjdajqx_N1": {
+  "lo": [
+   -419.7,
+   -217.6,
+   -6.0
+  ],
+  "hi": [
+   419.3,
+   211.1,
+   303.2
+  ],
+  "nanite": true,
+  "fall": 20403,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vewjdajqx/MI_Nordic_Beach_Rock_Formation_vewjdajqx_Beach",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vewjdajqx/T_Nordic_Beach_Rock_Formation_vewjdajqx_D",
+     "Normal": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vewjdajqx/T_Nordic_Beach_Rock_Formation_vewjdajqx_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vewjdajqx/T_NordicBeachRockFormation_vewjdajqx_DpR"
+    }
+   }
+  ],
+  "face": [
+   -0.003,
+   0.005,
+   0.38
+  ]
+ },
+ "/Game/MS/3D/Nordic_Beach_Rock_Formation_vfgkajyga/SM_Nordic_Beach_Rock_Formation_vfgkajyga_01_N1": {
+  "lo": [
+   -610.8,
+   -379.4,
+   -18.1
+  ],
+  "hi": [
+   637.5,
+   341.8,
+   287.9
+  ],
+  "nanite": true,
+  "fall": 19410,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vfgkajyga/MI_Nordic_Beach_Rock_Formation_vfgkajyga_CM",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vfgkajyga/T_Nordic_Beach_Rock_Formation_vfgkajyga_D",
+     "Normal": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vfgkajyga/T_Nordic_Beach_Rock_Formation_vfgkajyga_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vfgkajyga/T_NordicBeachRockFormation_vfgkajyga_DpRF"
+    }
+   }
+  ],
+  "face": [
+   0.003,
+   -0.002,
+   0.485
+  ]
+ },
+ "/Game/MS/3D/Nordic_Beach_Rock_Formation_vfgkajyga/Smart/SM_vfgkajyga_Smart_N1": {
+  "lo": [
+   -610.4,
+   -378.3,
+   -14.5
+  ],
+  "hi": [
+   637.5,
+   342.3,
+   286.5
+  ],
+  "nanite": true,
+  "fall": 6527,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vfgkajyga/Smart/MI_vfgkajyga_Smart",
+    "base": "/Game/Smart/Materials/MasterMaterials/Assets/M_Smart_Master_02",
+    "tx": {
+     "Unique_Mask": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vfgkajyga/Smart/T_vfgkajyga_RGBM",
+     "Unique_BaseColor": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vfgkajyga/Smart/T_vfgkajyga_C",
+     "Unique_Normal": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vfgkajyga/Smart/T_vfgkajyga_NRH",
+     "0 - Detail Texture": "/Game/Textures/Detail/T_WesternDesert_Rock_Fine_01_NCH",
+     "1 - Detail Texture": "/Game/Textures/Detail/WesternDesert_Rock_Smooth_02_NCH",
+     "2 - Detail Texture": "/Game/Textures/Detail/WesternDesert_Rock_FlatSmooth_01_NCH",
+     "3 - Detail Texture": "/Game/Textures/Detail/WesternDesert_Rock_Smooth_01_NCH",
+     "4 - Detail Texture": "/Game/Textures/Detail/WesternDesert_Rock_Ground_Coarse_04_NCH",
+     "WhiteSpotsMask": "/Game/Smart/Materials/MasterMaterials/Textures/T_WhiteSpots_Test_03",
+     "Large Scale Rock Texture Sample 01": "/Game/Textures/Detail/T_WesternDesert_Cliff_01_NCH",
+     "Large Scale Rock Texture Sample 02": "/Game/Textures/Detail/T_WesternDesert_Cliff_02_NCH"
+    }
+   }
+  ],
+  "face": [
+   0.001,
+   -0.001,
+   0.526
+  ]
+ },
+ "/Game/MS/3D/Nordic_Beach_Rock_Formation_vflrejtfa/SM_Nordic_Beach_Rock_Formation_vflrejtfa_01_N1": {
+  "lo": [
+   -223.4,
+   -356.5,
+   -7.0
+  ],
+  "hi": [
+   231.9,
+   355.5,
+   288.2
+  ],
+  "nanite": true,
+  "fall": 17518,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vflrejtfa/MI_Nordic_Beach_Rock_Formation_vflrejtfa_01_Inland",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vflrejtfa/T_Nordic_Beach_Rock_Formation_vflrejtfa_D",
+     "Normal": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vflrejtfa/T_Nordic_Beach_Rock_Formation_vflrejtfa_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vflrejtfa/T_NordicBeachRockFormation_vflrejtfa_DpR"
+    }
+   }
+  ],
+  "face": [
+   0.002,
+   0.002,
+   0.409
+  ]
+ },
+ "/Game/MS/3D/Nordic_Beach_Rock_Formation_vjunffdfa/SM_Nordic_Beach_Rock_Formation_vjunffdfa_N1": {
+  "lo": [
+   -156.9,
+   -163.2,
+   -12.3
+  ],
+  "hi": [
+   158.9,
+   153.2,
+   46.8
+  ],
+  "nanite": true,
+  "fall": 9589,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vjunffdfa/MI_Nordic_Beach_Rock_Formation_vjunffdfa_01",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vjunffdfa/T_Nordic_Beach_Rock_Formation_vjunffdfa_D",
+     "Normal": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vjunffdfa/T_Nordic_Beach_Rock_Formation_vjunffdfa_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Nordic_Beach_Rock_Formation_vjunffdfa/T_NordicBeachRockFormation_vjunffdfa_DpR"
+    }
+   }
+  ],
+  "face": [
+   -0.0,
+   -0.002,
+   0.619
+  ]
+ },
+ "/Game/MS/3D/Nordic_Beach_Rock_uknnfet/SM_Nordic_Beach_Rock_uknnfet_02_N1": {
+  "lo": [
+   -10.0,
+   -8.6,
+   -6.4
+  ],
+  "hi": [
+   10.0,
+   8.6,
+   6.4
+  ],
+  "nanite": true,
+  "fall": 470,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Nordic_Beach_Rock_uknnfet/MI_Nordic_Beach_Rock_uknnfet_01",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Nordic_Beach_Rock_uknnfet/T_Nordic_Beach_Rock_uknnfet_D",
+     "Normal": "/Game/MS/3D/Nordic_Beach_Rock_uknnfet/T_Nordic_Beach_Rock_uknnfet_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Nordic_Beach_Rock_uknnfet/T_NordicBeachRock_uknnfet_DpRF"
+    }
+   }
+  ],
+  "face": [
+   -0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "/Game/MS/3D/Nordic_Beach_Rock_ukxmdhuga/SM_Nordic_Beach_Rock_ukxmdhuga_01_N1": {
+  "lo": [
+   -58.1,
+   -79.3,
+   -1.7
+  ],
+  "hi": [
+   51.9,
+   51.7,
+   131.1
+  ],
+  "nanite": true,
+  "fall": 11742,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Nordic_Beach_Rock_ukxmdhuga/MI_Nordic_Beach_Rock_ukxmdhuga",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Nordic_Beach_Rock_ukxmdhuga/T_Nordic_Beach_Rock_ukxmdhuga_D",
+     "Normal": "/Game/MS/3D/Nordic_Beach_Rock_ukxmdhuga/T_Nordic_Beach_Rock_ukxmdhuga_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Nordic_Beach_Rock_ukxmdhuga/T_NordicBeachRock_ukxmdhuga_DpR"
+    }
+   }
+  ],
+  "face": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "/Game/MS/3D/Nordic_Beach_Rock_vb1mcicfa/SM_Nordic_Beach_Rock_vb1mcicfa_01_N1": {
+  "lo": [
+   -89.4,
+   -66.8,
+   -8.1
+  ],
+  "hi": [
+   91.0,
+   69.7,
+   107.6
+  ],
+  "nanite": true,
+  "fall": 12414,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Nordic_Beach_Rock_vb1mcicfa/MI_Nordic_Beach_Rock_vb1mcicfa",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Nordic_Beach_Rock_vb1mcicfa/T_Nordic_Beach_Rock_vb1mcicfa_D",
+     "Normal": "/Game/MS/3D/Nordic_Beach_Rock_vb1mcicfa/T_Nordic_Beach_Rock_vb1mcicfa_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Nordic_Beach_Rock_vb1mcicfa/T_NordicBeachRock_vb1mcicfa_DpR"
+    }
+   }
+  ],
+  "face": [
+   0.0,
+   0.0,
+   -0.0
+  ]
+ },
+ "/Game/MS/3D/Nordic_Beach_Rock_vgjicivmw/SM_Nordic_Beach_Rock_vgjicivmw_01_N1": {
+  "lo": [
+   -13.8,
+   -9.5,
+   -0.4
+  ],
+  "hi": [
+   13.6,
+   9.9,
+   16.5
+  ],
+  "nanite": true,
+  "fall": 490,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Nordic_Beach_Rock_vgjicivmw/MI_Nordic_Beach_Rock_vgjicivmw",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Nordic_Beach_Rock_vgjicivmw/T_Nordic_Beach_Rock_vgjicivmw_2K_D",
+     "Normal": "/Game/MS/3D/Nordic_Beach_Rock_vgjicivmw/T_Nordic_Beach_Rock_vgjicivmw_2K_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Nordic_Beach_Rock_vgjicivmw/T_NordicBeachRock_vgjicivmw_2K_DpR"
+    }
+   }
+  ],
+  "face": [
+   0.0,
+   0.0,
+   -0.0
+  ]
+ },
+ "/Game/MS/3D/Nordic_Beach_Rock_vgjjbfvmw/SM_Nordic_Beach_Rock_vgjjbfvmw_01_N1": {
+  "lo": [
+   -12.1,
+   -10.4,
+   -7.6
+  ],
+  "hi": [
+   12.2,
+   10.4,
+   7.6
+  ],
+  "nanite": true,
+  "fall": 446,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Nordic_Beach_Rock_vgjjbfvmw/MI_Nordic_Beach_Rock_vgjjbfvmw",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Nordic_Beach_Rock_vgjjbfvmw/T_Nordic_Beach_Rock_vgjjbfvmw_2K_D",
+     "Normal": "/Game/MS/3D/Nordic_Beach_Rock_vgjjbfvmw/T_Nordic_Beach_Rock_vgjjbfvmw_2K_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Nordic_Beach_Rock_vgjjbfvmw/T_NordicBeachRock_vgjjbfvmw_2K_DpR"
+    }
+   }
+  ],
+  "face": [
+   -0.0,
+   0.0,
+   -0.0
+  ]
+ },
+ "/Game/MS/3D/Nordic_Beach_Rocks_ulznddxva/SM_Nordic_Beach_Rocks_ulznddxva_01_N1": {
+  "lo": [
+   -182.4,
+   -102.7,
+   -0.2
+  ],
+  "hi": [
+   183.8,
+   102.7,
+   98.0
+  ],
+  "nanite": true,
+  "fall": 22382,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Nordic_Beach_Rocks_ulznddxva/MI_Nordic_Beach_Rocks_ulznddxva",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Nordic_Beach_Rocks_ulznddxva/T_Nordic_Beach_Rocks_ulznddxva_D",
+     "Normal": "/Game/MS/3D/Nordic_Beach_Rocks_ulznddxva/T_Nordic_Beach_Rocks_ulznddxva_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MSPresets/MSVTTextures/T_WhitePlaceholder"
+    }
+   }
+  ],
+  "face": [
+   -0.009,
+   -0.006,
+   0.301
+  ]
+ },
+ "/Game/MS/3D/Nordic_Beach_Rocks_vbokechga/SM_Nordic_Beach_Rocks_vbokechga_01_N1": {
+  "lo": [
+   -190.2,
+   -124.7,
+   -19.1
+  ],
+  "hi": [
+   189.8,
+   126.5,
+   97.1
+  ],
+  "nanite": true,
+  "fall": 22299,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Nordic_Beach_Rocks_vbokechga/MI_Nordic_Beach_Rocks_vbokechga_01",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Nordic_Beach_Rocks_vbokechga/T_Nordic_Beach_Rocks_vbokechga_D",
+     "Normal": "/Game/MS/3D/Nordic_Beach_Rocks_vbokechga/T_Nordic_Beach_Rocks_vbokechga_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Nordic_Beach_Rocks_vbokechga/T_NordicBeachRocks_vbokechga_DpRF"
+    }
+   }
+  ],
+  "face": [
+   0.004,
+   -0.001,
+   0.428
+  ]
+ },
+ "/Game/MS/3D/Nordic_Beach_Rocks_vbwrfhhga/SM_Nordic_Beach_Rocks_vbwrfhhga_01_N1": {
+  "lo": [
+   -348.4,
+   -142.4,
+   -7.7
+  ],
+  "hi": [
+   348.5,
+   144.3,
+   155.7
+  ],
+  "nanite": true,
+  "fall": 22936,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Nordic_Beach_Rocks_vbwrfhhga/MI_Nordic_Beach_Rocks_vbwrfhhga_Inland",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Nordic_Beach_Rocks_vbwrfhhga/T_Nordic_Beach_Rocks_vbwrfhhga_D",
+     "Normal": "/Game/MS/3D/Nordic_Beach_Rocks_vbwrfhhga/T_Nordic_Beach_Rocks_vbwrfhhga_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Nordic_Beach_Rocks_vbwrfhhga/T_NordicBeachRocks_vbwrfhhga_DpRF"
+    }
+   }
+  ],
+  "face": [
+   0.002,
+   0.014,
+   0.541
+  ]
+ },
+ "/Game/MS/3D/Nordic_Beach_Rocky_Ground_ukoncdamw/SM_Nordic_Beach_Rocky_Ground_ukoncdamw_Flat_01_N1": {
+  "lo": [
+   -188.2,
+   -184.8,
+   -36.6
+  ],
+  "hi": [
+   180.6,
+   175.9,
+   32.3
+  ],
+  "nanite": true,
+  "fall": 35652,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Nordic_Beach_Rocky_Ground_ukoncdamw/MI_Nordic_Beach_Rocky_Ground_ukoncdamw_Inland",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Nordic_Beach_Rocky_Ground_ukoncdamw/T_Nordic_Beach_Rocky_Ground_ukoncdamw_D",
+     "Normal": "/Game/MS/3D/Nordic_Beach_Rocky_Ground_ukoncdamw/T_Nordic_Beach_Rocky_Ground_ukoncdamw_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Nordic_Beach_Rocky_Ground_ukoncdamw/T_NordicBeachRockyGround_ukoncdamw_DpRF"
+    }
+   }
+  ],
+  "face": [
+   -0.029,
+   -0.014,
+   0.52
+  ]
+ },
+ "/Game/MS/3D/Nordic_Beach_Rocky_Ground_ukoncdamw/SM_Nordic_Beach_Rocky_Ground_ukoncdamw_Flat_02_N1": {
+  "lo": [
+   -188.2,
+   -184.8,
+   -45.0
+  ],
+  "hi": [
+   180.6,
+   175.9,
+   32.7
+  ],
+  "nanite": true,
+  "fall": 34849,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Nordic_Beach_Rocky_Ground_ukoncdamw/MI_Nordic_Beach_Rocky_Ground_ukoncdamw_Inland",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Nordic_Beach_Rocky_Ground_ukoncdamw/T_Nordic_Beach_Rocky_Ground_ukoncdamw_D",
+     "Normal": "/Game/MS/3D/Nordic_Beach_Rocky_Ground_ukoncdamw/T_Nordic_Beach_Rocky_Ground_ukoncdamw_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Nordic_Beach_Rocky_Ground_ukoncdamw/T_NordicBeachRockyGround_ukoncdamw_DpRF"
+    }
+   }
+  ],
+  "face": [
+   -0.026,
+   -0.021,
+   0.516
+  ]
+ },
+ "/Game/MS/3D/Nordic_Beach_Rocky_Ground_ve3qdhmqx/SM_Nordic_Beach_Rocky_Ground_ve3qdhmqx_01_N1": {
+  "lo": [
+   -170.0,
+   -142.9,
+   -6.4
+  ],
+  "hi": [
+   161.2,
+   144.8,
+   19.0
+  ],
+  "nanite": true,
+  "fall": 23363,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Nordic_Beach_Rocky_Ground_ve3qdhmqx/MI_Nordic_Beach_Rocky_Ground_ve3qdhmqx_Cave",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Nordic_Beach_Rocky_Ground_ve3qdhmqx/T_Nordic_Beach_Rocky_Ground_ve3qdhmqx_D",
+     "Normal": "/Game/MS/3D/Nordic_Beach_Rocky_Ground_ve3qdhmqx/T_Nordic_Beach_Rocky_Ground_ve3qdhmqx_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Nordic_Beach_Rocky_Ground_ve3qdhmqx/T_NordicBeachRockyGround_ve3qdhmqx_DpR"
+    }
+   }
+  ],
+  "face": [
+   0.0,
+   0.002,
+   0.442
+  ]
+ },
+ "/Game/MS/3D/Nordic_Beach_Rocky_Ground_ve3qdhmqx/SM_Nordic_Beach_Rocky_Ground_ve3qdhmqx_02_N1": {
+  "lo": [
+   -174.8,
+   -170.7,
+   -9.2
+  ],
+  "hi": [
+   175.0,
+   171.6,
+   20.5
+  ],
+  "nanite": true,
+  "fall": 39446,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Nordic_Beach_Rocky_Ground_ve3qdhmqx/MI_Nordic_Beach_Rocky_Ground_ve3qdhmqx_Cave",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Nordic_Beach_Rocky_Ground_ve3qdhmqx/T_Nordic_Beach_Rocky_Ground_ve3qdhmqx_D",
+     "Normal": "/Game/MS/3D/Nordic_Beach_Rocky_Ground_ve3qdhmqx/T_Nordic_Beach_Rocky_Ground_ve3qdhmqx_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Nordic_Beach_Rocky_Ground_ve3qdhmqx/T_NordicBeachRockyGround_ve3qdhmqx_DpR"
+    }
+   }
+  ],
+  "face": [
+   0.0,
+   -0.002,
+   0.546
+  ]
+ },
+ "/Game/MS/3D/Nordic_Beach_Rocky_Ground_vf5pajccb/SM_Nordic_Beach_Rocky_Ground_vf5pajccb_01_N1": {
+  "lo": [
+   -147.1,
+   -114.2,
+   -2.4
+  ],
+  "hi": [
+   147.4,
+   114.5,
+   17.0
+  ],
+  "nanite": true,
+  "fall": 49561,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Nordic_Beach_Rocky_Ground_vf5pajccb/MI_Nordic_Beach_Rocky_Ground_vf5pajccb_Beach",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Nordic_Beach_Rocky_Ground_vf5pajccb/T_Nordic_Beach_Rocky_Ground_vf5pajccb_D",
+     "Normal": "/Game/MS/3D/Nordic_Beach_Rocky_Ground_vf5pajccb/T_Nordic_Beach_Rocky_Ground_vf5pajccb_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Nordic_Beach_Rocky_Ground_vf5pajccb/T_NordicBeachRockyGround_vf5pajccb_DpR"
+    }
+   }
+  ],
+  "face": [
+   0.005,
+   -0.01,
+   0.488
+  ]
+ },
+ "/Game/MS/3D/Nordic_Beach_Stone_ulmkce0va/SM_Nordic_Beach_Stone_ulmkce0va_01_N1": {
+  "lo": [
+   -9.0,
+   -12.8,
+   -8.2
+  ],
+  "hi": [
+   9.1,
+   12.8,
+   8.3
+  ],
+  "nanite": true,
+  "fall": 8300,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Nordic_Beach_Stone_ulmkce0va/MI_Nordic_Beach_Stone_ulmkce0va_Beach",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Nordic_Beach_Stone_ulmkce0va/T_Nordic_Beach_Stone_ulmkce0va_D",
+     "Normal": "/Game/MS/3D/Nordic_Beach_Stone_ulmkce0va/T_Nordic_Beach_Stone_ulmkce0va_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Nordic_Beach_Stone_ulmkce0va/T_NordicBeachStone_ulmkce0va_DpRF"
+    }
+   }
+  ],
+  "face": [
+   -0.0,
+   0.0,
+   -0.0
+  ]
+ },
+ "/Game/MS/3D/Nordic_Coastal_Cliff_ulujfanga/SM_Nordic_Coastal_Cliff_ulujfanga_01_N1": {
+  "lo": [
+   -339.2,
+   -81.6,
+   -6.2
+  ],
+  "hi": [
+   336.1,
+   90.3,
+   294.6
+  ],
+  "nanite": true,
+  "fall": 18510,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Nordic_Coastal_Cliff_ulujfanga/MI_Nordic_Coastal_Cliff_ulujfanga_Beach",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Nordic_Coastal_Cliff_ulujfanga/T_Nordic_Coastal_Cliff_ulujfanga_D",
+     "Normal": "/Game/MS/3D/Nordic_Coastal_Cliff_ulujfanga/T_Nordic_Coastal_Cliff_ulujfanga_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MSPresets/MSVTTextures/T_WhitePlaceholder"
+    }
+   }
+  ],
+  "face": [
+   -0.013,
+   0.373,
+   0.077
+  ]
+ },
+ "/Game/MS/3D/Quarry_Cliff_ub5tefsda/SM_Quarry_Cliff_ub5tefsda_00_N1": {
+  "lo": [
+   -107.4,
+   -50.7,
+   -3.4
+  ],
+  "hi": [
+   102.2,
+   51.1,
+   112.7
+  ],
+  "nanite": true,
+  "fall": 21971,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Quarry_Cliff_ub5tefsda/MI_Quarry_Cliff_ub5tefsda",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Quarry_Cliff_ub5tefsda/T_Quarry_Cliff_ub5tefsda_D",
+     "Normal": "/Game/MS/3D/Quarry_Cliff_ub5tefsda/T_Quarry_Cliff_ub5tefsda_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Quarry_Cliff_ub5tefsda/T_QuarryCliff_ub5tefsda_DpR"
+    }
+   }
+  ],
+  "face": [
+   -0.001,
+   0.325,
+   0.003
+  ]
+ },
+ "/Game/MS/3D/Quarry_Cliff_ubhvccfda/SM_Quarry_Cliff_ubhvccfda_00_N1": {
+  "lo": [
+   -679.7,
+   -462.4,
+   -21.0
+  ],
+  "hi": [
+   672.8,
+   463.7,
+   1398.0
+  ],
+  "nanite": true,
+  "fall": 10359,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Quarry_Cliff_ubhvccfda/MI_Quarry_Cliff_ubhvccfda",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Quarry_Cliff_ubhvccfda/T_Quarry_Cliff_ubhvccfda_D",
+     "Normal": "/Game/MS/3D/Quarry_Cliff_ubhvccfda/T_Quarry_Cliff_ubhvccfda_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Quarry_Cliff_ubhvccfda/T_QuarryCliff_ubhvccfda_DpR"
+    }
+   }
+  ],
+  "face": [
+   -0.272,
+   0.427,
+   0.245
+  ]
+ },
+ "/Game/MS/3D/Quarry_Cliff_ubhvccfda/Smart/SM_ubhvccfda_Smart_00_N1": {
+  "lo": [
+   -680.3,
+   -460.0,
+   -32.5
+  ],
+  "hi": [
+   665.3,
+   464.9,
+   1392.8
+  ],
+  "nanite": true,
+  "fall": 3727,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Quarry_Cliff_ubhvccfda/Smart/MI_ubhvccfda_Smart",
+    "base": "/Game/Smart/Materials/MasterMaterials/Assets/M_Smart_Master_02",
+    "tx": {
+     "Unique_Mask": "/Game/MS/3D/Quarry_Cliff_ubhvccfda/Smart/T_ubhvccfda_RGBM",
+     "Unique_BaseColor": "/Game/MS/3D/Quarry_Cliff_ubhvccfda/Smart/T_ubhvccfda_C",
+     "Unique_Normal": "/Game/MS/3D/Quarry_Cliff_ubhvccfda/Smart/T_ubhvccfda_NRH",
+     "0 - Detail Texture": "/Game/Textures/Detail/WesternDesert_Rock_Fine_02_NCH",
+     "1 - Detail Texture": "/Game/Textures/Detail/WesternDesert_Rock_Ground_Gravel_01_NCH1",
+     "2 - Detail Texture": "/Game/Textures/Detail/WesternDesert_Rock_Smooth_02_NCH",
+     "3 - Detail Texture": "/Game/Textures/Detail/WesternDesert_Rock_Smooth_01_NCH",
+     "4 - Detail Texture": "/Game/Textures/Detail/WesternDesert_Rock_Ground_Coarse_04_NCH",
+     "WhiteSpotsMask": "/Game/Smart/Materials/MasterMaterials/Textures/T_WhiteSpots_Test_03",
+     "Large Scale Rock Texture Sample 01": "/Game/Textures/Detail/T_WesternDesert_Cliff_01_NCH",
+     "Large Scale Rock Texture Sample 02": "/Game/Textures/Detail/T_WesternDesert_Cliff_02_NCH"
+    }
+   }
+  ],
+  "face": [
+   -0.235,
+   0.388,
+   0.213
+  ]
+ },
+ "/Game/MS/3D/Quarry_Cliff_ubjxdipda/SM_Quarry_Cliff_ubjxdipda_00_N1": {
+  "lo": [
+   -37.9,
+   -20.6,
+   -3.2
+  ],
+  "hi": [
+   54.6,
+   39.9,
+   134.0
+  ],
+  "nanite": true,
+  "fall": 11682,
+  "uv": -1,
+  "mats": [
+   {
+    "m": "/Game/MS/3D/Quarry_Cliff_ubjxdipda/MI_Quarry_Cliff_ubjxdipda",
+    "base": "/Game/Materials/Custom/M_MS_CustomGeneral",
+    "tx": {
+     "Albedo": "/Game/MS/3D/Quarry_Cliff_ubjxdipda/T_Quarry_Cliff_ubjxdipda_D",
+     "Normal": "/Game/MS/3D/Quarry_Cliff_ubjxdipda/T_Quarry_Cliff_ubjxdipda_N",
+     "Metalness": "/Game/MSPresets/MSVTTextures/T_BlackPlaceholder",
+     "Packed": "/Game/MS/3D/Quarry_Cliff_ubjxdipda/T_QuarryCliff_ubjxdipda_DpR"
+    }
+   }
+  ],
+  "face": [
+   -0.005,
+   0.435,
+   0.13
+  ]
+ }
+}
