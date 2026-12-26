@@ -10,6 +10,8 @@ Tools/logic.sh mission1 mission2 mission3          # then mission4 mission5 miss
 Tools/logic.sh ruins ruinsnight zone                # Dark Ruins by day and night, the automatic change of aircraft
 Tools/logic.sh guns gunsnight                       # gun drone at the stone fort
 Tools/logic.sh tunnel                               # autopilot through the hole in the Crag
+Tools/keys.sh                                       # every key, button and stick, both drones, all missions; "Tools/keys.sh app" in the packaged game
+Tools/play.sh -RenderOffscreen -ForceRes -AltTest=sink   # going down along the Night Raid with four key combinations
 Tools/perf.sh "label|"                              # speed at true 1080p; T=perfgun for the fort, T=perfruins for the cave, Q=1 for Medium
 Tools/play.sh -AltTest=crash                    # one crash in seven pictures
 Tools/play.sh -AltTest=impact                   # moon strike, broken shard, falling peak, with pictures
@@ -17,6 +19,18 @@ Tools/play.sh -AltTest=menu                     # title and hangar pictures
 LIMIT=70 Tools/app.sh -RenderOffscreen -ForceRes -AltTest=perf -AltQuality=1 -NoVSync "-ExecCmds=t.MaxFPS 0"
 ```
 Pictures go to `Saved/AltTests`. Fly a mission several times with `TAG=_a`, `TAG=_b` and so on: gusts and the beacon's place are random, so one pass proves little. Run speed tests alone.
+
+## Results, 2026-12-26, version 0.3.1, controls
+| Check | Result |
+| --- | --- |
+| Every control in the packaged game | PASSED, 450 of 450, details in [docs/controls.md](docs/controls.md) |
+| Rule and physics tests | PASSED, 13 of 13 |
+| `fly`, `tunnel`, missions 1 to 6 on autopilot | PASSED |
+| `flow`, `ruins`, `ruinsnight`, `guns`, `gunsnight`, `zone` | PASSED: 14, 9, 9, 11, 11 and 4 steps, none failed |
+| Speed on High in flight, one run | 67 fps on average, slowest 1% at 50. The other levels are NOT TESTED again since 0.3.0 |
+| DMG in two parts | PASSED: opened as one, signature intact, the game started from it and drew its menu |
+| Title menu at 1280x720, 1920x1080 and 1512x949 | looked at: nothing cut off |
+| Trackpad, mouse, gamepad, sound and difficulty, by a person | NOT TESTED |
 
 ## Results, 2026-12-26, version 0.3.0, new rock
 | Check | Result |

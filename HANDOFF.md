@@ -33,6 +33,8 @@ Tools/views.sh mine                         # ten pictures from fixed places, in
 New island shapes come from `Tools/Art/islands.py` and are imported by `world2.py`.
 
 ## Decisions made
+- The wing follows a ring in the sky under mouse or trackpad, not a virtual stick, because a swipe is short and a turn is long. With assist off it is a stick.
+- The DMG in the release is in two parts. GitHub allows 2 GB for a file, and cutting a quarter of the rock detail only for that was not worth it.
 - The Megascans rock comes from the Dark Ruins sample the owner already has, so nothing new had to be downloaded. Moss and snow surfaces are mixed in the material, because the sample has none that fit.
 - Cliffs are sunk half into the mountain and overlap. Standing free, they looked like boxes glued on.
 - Cliffs are their own collision class, `ALT_CLIFF` in `AltScatter.h`. Rubble with a radius over 2.5 m ignores it.

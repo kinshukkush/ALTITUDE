@@ -6,6 +6,6 @@ public class Altitude : ModuleRules
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 		PublicIncludePaths.Add(ModuleDirectory);
 		PublicDependencyModuleNames.AddRange(new[] { "Core", "CoreUObject", "Engine", "InputCore", "ProceduralMeshComponent", "Niagara", "Json" });
-		PrivateDependencyModuleNames.AddRange(new[] { "Slate", "SlateCore", "RHI" });
+		PrivateDependencyModuleNames.AddRange(new[] { "Slate", "SlateCore", "RHI", "ApplicationCore" });
 	}
 }

@@ -7,6 +7,8 @@
 | Checks itself | opens the DMG again, compares files and signature, writes a SHA-256 | stops early and lists what is missing, writes a SHA-256 |
 | Runs on | a Mac | a Windows PC only |
 
+`SPLIT=1` also makes `Packaged/Release`: the same DMG in two parts, because GitHub takes no file over 2 GB. Keep both parts in one folder, do not rename them, and open the one that ends in `.dmg`.
+
 The version comes from `ProjectVersion` in `Config/DefaultGame.ini`. Change it there.
 
 ## Why Windows needs a Windows PC

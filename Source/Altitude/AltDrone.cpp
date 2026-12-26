@@ -1,5 +1,6 @@
 #include "AltDrone.h"
 #include "AltScatter.h"
+#include "AltInput.h"
 #include "Altitude.h"
 #include "Camera/CameraComponent.h"
 #include "Materials/MaterialInstanceDynamic.h"
@@ -86,7 +87,7 @@ void AAltDrone::ResetFlight(const FTransform& Start, float Speed)
 	State.Pos = Start.GetLocation() / 100; State.Rot = Start.GetRotation(); State.Vel = Start.GetRotation().GetForwardVector() * Speed;
 	Battery = FAltBattery(); Signal = FAltSignal(); Skim = FAltSkim(); bTerrainAhead = false; ClearanceM = 999; for (double& X : ProbeM) X = 999;
 	bReplay = bReplayed = bReplayHit = bGoingHome = false; Tape.Reset(); PlanAt = 0; bCrashed = false; bCamReady = false; Leftover = 0; Shake = 0; PowerAvailable = 1;
-	bHidden = false; bTrigger = bLaunch = bAimHeld = bZoom = false; Recoil[0] = Recoil[1] = 0; AimYaw = FMath::DegreesToRadians(Start.Rotator().Yaw); AimPitch = Gun() ? 0 : AimPitch; AimAtM = State.Pos + State.Rot.GetForwardVector() * 300; Lever = FAltRotorControls(); Lever.YawTo = AimYaw; if (Gun()) { State.Rot = FRotator(0, Start.Rotator().Yaw, 0).Quaternion(); State.Vel = FVector::ZeroVector; } ShowCraft();
+	bHidden = false; bTrigger = bLaunch = bAimHeld = bZoom = false; bMouseFly = false; Recoil[0] = Recoil[1] = 0; AimYaw = FMath::DegreesToRadians(Start.Rotator().Yaw); AimPitch = Gun() ? 0 : AimPitch; AimAtM = State.Pos + State.Rot.GetForwardVector() * 300; Lever = FAltRotorControls(); Lever.YawTo = AimYaw; if (Gun()) { State.Rot = FRotator(0, Start.Rotator().Yaw, 0).Quaternion(); State.Vel = FVector::ZeroVector; } ShowCraft();
 	SetActorLocationAndRotation(State.Pos * 100, State.Rot); SafeM = State.Pos; Wedged = 0;
 }
 
@@ -94,20 +95,29 @@ void AAltDrone::ReadInput(float Dt)
 {
 	APlayerController* PC = Cast<APlayerController>(GetController());
 	if (!PC) return;
-	if (PC->WasInputKeyJustPressed(EKeys::N) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Up)) SetNightVision(!bNightVision);
-	if (PC->WasInputKeyJustPressed(EKeys::L) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Down)) bTorch = !bTorch;
+	if (AltInput::Hit(PC, EAltAct::NightVision)) SetNightVision(!bNightVision);
+	if (AltInput::Hit(PC, EAltAct::Lamp)) bTorch = !bTorch;
+	if (AltInput::Hit(PC, EAltAct::Camera)) NextCamera();
+	if (AltInput::Hit(PC, EAltAct::Assist)) { Controls.bAssisted = !Controls.bAssisted; if (!Gun()) State.PitchTrim = 0.12; bMouseFly = false; }
 	if (Gun()) { ReadGun(PC, Dt); return; }
-	auto Key = [PC](const FKey& Plus, const FKey& Minus) { return (PC->IsInputKeyDown(Plus) ? 1.0 : 0.0) - (PC->IsInputKeyDown(Minus) ? 1.0 : 0.0); };
-	auto Stick = [PC](const FKey& K) { const double V = PC->GetInputAnalogKeyState(K), S = FMath::Max(0.0, (FMath::Abs(V) - 0.12) / 0.88); return FMath::Sign(V) * S * (0.4 + 0.6 * S); };
-	const double Roll = FMath::Clamp(Key(EKeys::D, EKeys::A) + Key(EKeys::Right, EKeys::Left) + Stick(EKeys::Gamepad_RightX), -1.0, 1.0);
-	const double Pitch = FMath::Clamp(Key(EKeys::S, EKeys::W) + Key(EKeys::Down, EKeys::Up) - Stick(EKeys::Gamepad_RightY), -1.0, 1.0);
-	const double Yaw = FMath::Clamp(Key(EKeys::E, EKeys::Q) + Stick(EKeys::Gamepad_LeftX), -1.0, 1.0);
+	const FAltTuning& T = AltInput::Tuning(); const double Flip = T.bInvertPitch ? -1 : 1;
+	double Roll = FMath::Clamp(AltInput::Pair(PC, EAltAct::RollRight, EAltAct::RollLeft) + AltInput::Stick(PC, EKeys::Gamepad_RightX, 0.4) * T.Pad, -1.0, 1.0);
+	double Pitch = FMath::Clamp(AltInput::Pair(PC, EAltAct::NoseUp, EAltAct::NoseDown) - AltInput::Stick(PC, EKeys::Gamepad_RightY, 0.4) * T.Pad * Flip, -1.0, 1.0);
+	const double Yaw = FMath::Clamp(AltInput::Pair(PC, EAltAct::RudderRight, EAltAct::RudderLeft) + AltInput::Stick(PC, EKeys::Gamepad_LeftX, 0.4), -1.0, 1.0);
+	// Mouse or trackpad. Assisted: it moves a mark in the sky and the drone flies to it, so a swipe is enough and nothing has to be held. Manual: it is a stick that comes back to the middle.
+	float Mx = 0, My = 0; PC->GetInputMouseDelta(Mx, My); const double Hd = FMath::Atan2(State.Vel.Y, State.Vel.X), Up = State.ClimbAngle();
+	if (Roll != 0 || Pitch != 0) bMouseFly = false; // keys and sticks always win
+	else if (Mx != 0 || My != 0)
+	{
+		if (!bMouseFly) { bMouseFly = true; MouseYaw = Hd; MousePitch = FMath::Clamp(Up, -0.3, 0.3); MouseStick = FVector2D::ZeroVector; }
+		MouseYaw += Mx * 0.038 * T.Mouse; MousePitch = FMath::Clamp(MousePitch + My * 0.030 * T.Mouse * Flip, -0.60, 0.60); MouseStick.X = FMath::Clamp(MouseStick.X + Mx * 0.055 * T.Mouse, -1.0, 1.0); MouseStick.Y = FMath::Clamp(MouseStick.Y + My * 0.055 * T.Mouse * Flip, -1.0, 1.0);
+	}
+	if (bMouseFly && Controls.bAssisted) { const double Off = FMath::Clamp(FMath::FindDeltaAngleRadians(Hd, MouseYaw), -0.55, 0.55); /* the ring never leaves the picture; swipe again to turn further */ MouseYaw = FMath::UnwindRadians(Hd + Off); MousePitch = FMath::Clamp(MousePitch, FMath::Max(-0.60, Up - 0.34), FMath::Min(0.60, Up + 0.34)); Roll = FMath::Clamp(Off / 0.42, -1.0, 1.0); Pitch = FMath::Clamp(MousePitch / 0.62, -1.0, 1.0); }
+	else if (bMouseFly) { Roll = MouseStick.X; Pitch = MouseStick.Y; MouseStick *= FMath::Exp(-2.4 * Dt); }
 	// keys are on or off, so ease them in; sticks pass through nearly at once
 	Controls.Roll = FMath::FInterpTo(Controls.Roll, Roll, Dt, 6.0); Controls.Pitch = FMath::FInterpTo(Controls.Pitch, Pitch, Dt, 6.0); Controls.Yaw = FMath::FInterpTo(Controls.Yaw, Yaw, Dt, 6.0);
-	const double Power = Key(EKeys::LeftShift, EKeys::LeftControl) + Stick(EKeys::Gamepad_LeftY);
+	const double Power = AltInput::Pair(PC, EAltAct::Faster, EAltAct::Slower) + AltInput::Stick(PC, EKeys::Gamepad_LeftY, 0.4);
 	Controls.Throttle = FMath::Clamp(Controls.Throttle + Power * 0.7 * Dt, 0.0, 1.0);
-	if (PC->WasInputKeyJustPressed(EKeys::C) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Top)) NextCamera();
-	if (PC->WasInputKeyJustPressed(EKeys::M) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Left)) { Controls.bAssisted = !Controls.bAssisted; State.PitchTrim = 0.12; }
 }
 
 void AAltDrone::Tick(float Dt)
@@ -120,7 +130,7 @@ void AAltDrone::Tick(float Dt)
 	{
 		const float D = FMath::Min(Dt, 0.1f), Cold = AltAir::TemperatureC(AltitudeM()) - ExtraColdC;
 		SenseAir(D); SenseRadio(D); SenseRock(D);
-		bGoingHome = Signal.Link == EAltLink::Lost && !bScripted && PowerAvailable > 0.05; if (bGoingHome) Steer(HomeM + FVector(0, 0, 60), 0.75);
+		bGoingHome = Signal.Link == EAltLink::Lost && !bScripted && PowerAvailable > 0.05; if (bGoingHome) { bMouseFly = false; Steer(HomeM + FVector(0, 0, 60), 0.75); }
 		Battery.Step(D, Controls.Throttle, State.Vel.Z, Cold, Wind.Size()); PowerAvailable = Battery.PowerAvailable(Cold);
 		Simulate(D);
 		if ((RecordClock += D) >= 1.0 / 60) { RecordClock = 0; Tape.Add({ State.Pos, State.Rot, float(State.Elevator), float(State.Aileron), float(Controls.Throttle) }); if (Tape.Num() > 60 * 7) Tape.RemoveAt(0, Tape.Num() - 60 * 7); }
@@ -381,7 +391,7 @@ void AAltDrone::ShowCraft()
 // Change aircraft in the air. The rotor drone keeps the speed it is given and brakes; the wing is let go fast enough to fly.
 void AAltDrone::SetCraft(EAltCraft C, bool bMoving)
 {
-	if (Craft == C) return; Craft = C; Tape.Reset(); State.P = State.Q = State.R = 0; State.PitchTrim = 0; State.Elevator = State.Aileron = State.Rudder = 0; bTrigger = false; const FVector F = State.Rot.GetForwardVector();
+	if (Craft == C) return; Craft = C; Tape.Reset(); State.P = State.Q = State.R = 0; State.PitchTrim = 0; State.Elevator = State.Aileron = State.Rudder = 0; bTrigger = bMouseFly = false; const FVector F = State.Rot.GetForwardVector();
 	if (Gun()) { AimYaw = FMath::Atan2(F.Y, F.X); AimPitch = FMath::Clamp(FMath::Asin(FMath::Clamp(F.Z, -1.0, 1.0)), -0.5, 0.3); State.Thrust = Rotors.Mass * 9.8; Lever = FAltRotorControls(); Lever.YawTo = AimYaw; State.Rot = FRotator(0, FMath::RadiansToDegrees(AimYaw), 0).Quaternion(); State.Vel = State.Vel.GetClampedToMaxSize(26); }
 	else { const FVector D = FRotator(6, FMath::RadiansToDegrees(AimYaw), 0).Vector(); State.Rot = FRotator(6, FMath::RadiansToDegrees(AimYaw), 0).Quaternion(); if (bMoving) State.Vel = D * FMath::Max(42.0, State.Vel.Size()); Controls = FAltControls{ 0, 0, 0, 0.85, Controls.bAssisted }; }
 	if (bMoving) Shake = FMath::Max(Shake, 0.35); ShowCraft();
@@ -402,16 +412,14 @@ void AAltDrone::AimAt(const FVector& P) { const FVector D = P - (State.Pos + FVe
 // Mouse or right stick aims; the drone turns to follow. Everything else moves it.
 void AAltDrone::ReadGun(APlayerController* PC, float Dt)
 {
-	auto Key = [PC](const FKey& Plus, const FKey& Minus) { return (PC->IsInputKeyDown(Plus) ? 1.0 : 0.0) - (PC->IsInputKeyDown(Minus) ? 1.0 : 0.0); };
-	auto Pad = [PC](const FKey& K) { const double V = PC->GetInputAnalogKeyState(K), S = FMath::Max(0.0, (FMath::Abs(V) - 0.12) / 0.88); return FMath::Sign(V) * S * (0.35 + 0.65 * S); };
-	const double F = FMath::Clamp(Key(EKeys::W, EKeys::S) + Pad(EKeys::Gamepad_LeftY), -1.0, 1.0), R = FMath::Clamp(Key(EKeys::D, EKeys::A) + Pad(EKeys::Gamepad_LeftX), -1.0, 1.0);
-	const double U = FMath::Clamp((PC->IsInputKeyDown(EKeys::SpaceBar) || PC->IsInputKeyDown(EKeys::LeftShift) || PC->IsInputKeyDown(EKeys::Gamepad_RightShoulder) ? 1.0 : 0.0) - (PC->IsInputKeyDown(EKeys::X) || PC->IsInputKeyDown(EKeys::Gamepad_LeftShoulder) ? 1.0 : 0.0), -1.0, 1.0);
+	using namespace AltInput; const FAltTuning& T = Tuning(); const double Flip = T.bInvertPitch ? -1 : 1, Slow = bZoom ? 0.35 : 1;
+	const double F = FMath::Clamp(Pair(PC, EAltAct::Forward, EAltAct::Back) + Stick(PC, EKeys::Gamepad_LeftY, 0.35), -1.0, 1.0), R = FMath::Clamp(Pair(PC, EAltAct::SlideRight, EAltAct::SlideLeft) + Stick(PC, EKeys::Gamepad_LeftX, 0.35), -1.0, 1.0), U = Pair(PC, EAltAct::Up, EAltAct::Down);
 	Lever.Forward = FMath::FInterpTo(Lever.Forward, F, Dt, 9.0); Lever.Right = FMath::FInterpTo(Lever.Right, R, Dt, 9.0); Lever.Up = FMath::FInterpTo(Lever.Up, U, Dt, 7.0);
-	float Mx = 0, My = 0; PC->GetInputMouseDelta(Mx, My); const double Slow = bZoom ? 0.35 : 1; AimYaw += (Mx * 0.038 + (Pad(EKeys::Gamepad_RightX) * 2.1 + (Key(EKeys::Right, EKeys::Left) + Key(EKeys::E, EKeys::Q)) * 1.3) * Dt) * Slow; AimPitch += (My * 0.038 + (Pad(EKeys::Gamepad_RightY) * 1.5 + Key(EKeys::Up, EKeys::Down) * 0.9) * Dt) * Slow;
+	float Mx = 0, My = 0; PC->GetInputMouseDelta(Mx, My);
+	AimYaw += (Mx * 0.038 * T.Mouse + (Stick(PC, EKeys::Gamepad_RightX, 0.35) * 2.1 * T.Pad + Pair(PC, EAltAct::AimRight, EAltAct::AimLeft) * 1.3) * Dt) * Slow;
+	AimPitch += (My * 0.038 * T.Mouse * Flip + (Stick(PC, EKeys::Gamepad_RightY, 0.35) * 1.5 * T.Pad * Flip + Pair(PC, EAltAct::AimUp, EAltAct::AimDown) * 0.9) * Dt) * Slow;
 	AimYaw = FMath::UnwindRadians(AimYaw); AimPitch = FMath::Clamp(AimPitch, -1.25, 0.85); bAimHeld = false;
-	bTrigger = PC->IsInputKeyDown(EKeys::LeftMouseButton) || PC->IsInputKeyDown(EKeys::J) || PC->GetInputAnalogKeyState(EKeys::Gamepad_RightTriggerAxis) > 0.35f; bZoom = PC->IsInputKeyDown(EKeys::Z) || PC->GetInputAnalogKeyState(EKeys::Gamepad_LeftTriggerAxis) > 0.35f;
-	if (PC->WasInputKeyJustPressed(EKeys::RightMouseButton) || PC->WasInputKeyJustPressed(EKeys::K) || PC->WasInputKeyJustPressed(EKeys::F) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Bottom)) bLaunch = true;
-	if (PC->WasInputKeyJustPressed(EKeys::C) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Top)) NextCamera(); if (PC->WasInputKeyJustPressed(EKeys::M) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Left)) Controls.bAssisted = !Controls.bAssisted;
+	bTrigger = Down(PC, EAltAct::Fire); bZoom = Down(PC, EAltAct::Zoom); if (Hit(PC, EAltAct::Rocket)) bLaunch = true;
 }
 static void TurnGun(UStaticMeshComponent* C, const FString& N, const FRotator& R, const FVector& Slide = FVector::ZeroVector) { const FVector H = GunHinge(N); C->SetRelativeLocationAndRotation(H - R.RotateVector(H) + R.RotateVector(Slide), R); }
 // Turn the propellers, and point both guns and the camera at whatever the pilot is looking at.

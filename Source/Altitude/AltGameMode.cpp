@@ -6,6 +6,9 @@
 #include "AltAudio.h"
 #include "AltDrone.h"
 #include "AltHUD.h"
+#include "AltInput.h"
+#include "Framework/Application/IInputProcessor.h"
+#include "Framework/Application/SlateApplication.h"
 #include "AltMenu.h"
 #include "AltSave.h"
 #include "Altitude.h"
@@ -32,19 +35,44 @@
 
 AAltGameMode::AAltGameMode() { PrimaryActorTick.bCanEverTick = true; PrimaryActorTick.bTickEvenWhenPaused = true; DefaultPawnClass = AAltDrone::StaticClass(); HUDClass = AAltHUD::StaticClass(); }
 
+// Sits in front of Unreal's focus system. Esc used to vanish after a click beside the menu, because the keyboard then belonged to nothing.
+class FAltKeys : public IInputProcessor
+{
+public:
+	FAltKeys(AAltGameMode* G) : Game(G) {} virtual void Tick(const float, FSlateApplication&, TSharedRef<ICursor>) override {} virtual const TCHAR* GetDebugName() const override { return TEXT("Altitude"); }
+	virtual bool HandleKeyDownEvent(FSlateApplication&, const FKeyEvent& E) override { AAltGameMode* G = Game.Get(); return G && G->Key(E.GetKey(), E.IsRepeat()); }
+	virtual bool HandleAnalogInputEvent(FSlateApplication&, const FAnalogInputEvent& E) override { if (AAltGameMode* G = Game.Get(); G && FMath::Abs(E.GetAnalogValue()) > 0.3f) G->bPadLast = true; return false; }
+	virtual bool HandleMouseMoveEvent(FSlateApplication&, const FPointerEvent& E) override { if (AAltGameMode* G = Game.Get(); G && E.GetCursorDelta().SizeSquared() > 9) G->bPadLast = false; return false; }
+	virtual bool HandleMouseButtonDownEvent(FSlateApplication&, const FPointerEvent&) override { if (AAltGameMode* G = Game.Get()) G->bPadLast = false; return false; }
+private:
+	TWeakObjectPtr<AAltGameMode> Game;
+};
+bool AAltGameMode::Key(const FKey& K, bool bRepeat)
+{
+	bPadLast = K.IsGamepadKey(); const bool bMenu = Shown.IsValid(); if (AltInput::Is(EAltAct::Pause, K) || bMenu && K == EKeys::Gamepad_FaceButton_Right) { if (!bRepeat) GoBack(); return true; }
+	// a click beside the menu takes the keyboard away from it; the next arrow key brings it back
+	if (bMenu && Shown->First && !Shown->HasFocusedDescendants()) for (const FKey& N : { EKeys::Up, EKeys::Down, EKeys::Left, EKeys::Right, EKeys::Enter, EKeys::Gamepad_DPad_Up, EKeys::Gamepad_DPad_Down, EKeys::Gamepad_LeftStick_Up, EKeys::Gamepad_LeftStick_Down, EKeys::Gamepad_FaceButton_Bottom }) if (K == N) { FSlateApplication::Get().SetKeyboardFocus(Shown->First, EFocusCause::Navigation); return true; }
+	return false;
+}
+// One step back from wherever the player is: a flight or a crash pauses, a pause resumes, a page goes to the one before it.
+void AAltGameMode::GoBack()
+{
+	if (State == EAltState::Flying || State == EAltState::Lost) Pause(true); else if (State == EAltState::Paused) Pause(false); else if (State == EAltState::Result) ShowMenu(); else if (State == EAltState::Menu && Shown && Shown->Page != EAltPage::Main) Shown->Go(EAltPage::Main);
+}
+
 void AAltGameMode::StartPlay()
 {
-	Super::StartPlay();
+	Super::StartPlay(); if (FSlateApplication::IsInitialized()) { Front = MakeShared<FAltKeys>(this); FSlateApplication::Get().RegisterInputPreProcessor(Front); } AltInput::PlainClicks(true);
 	FParse::Value(FCommandLine::Get(), TEXT("AltTest="), Test); int32 Q = -1, W = 0; FParse::Value(FCommandLine::Get(), TEXT("AltQuality="), Q); FParse::Value(FCommandLine::Get(), TEXT("AltWeather="), W);
 	Start = FTransform(FRotator::ZeroRotator, FVector(-90000, 0, 22000)); if (TActorIterator<APlayerStart> It(GetWorld()); It) Start = It->GetActorTransform();
 	APlayerController* PC = GetWorld()->GetFirstPlayerController(); Drone = PC ? Cast<AAltDrone>(PC->GetPawn()) : nullptr; if (!Drone) { UE_LOG(LogAlt, Error, TEXT("No drone was spawned")); return; }
-	Save = Test.IsEmpty() ? UAltSave::Load() : NewObject<UAltSave>(this); Drone->HomeM = Start.GetLocation() / 100; Drone->OnCrashed.AddDynamic(this, &AAltGameMode::Crashed); Drone->OnReplayHit.AddUObject(this, &AAltGameMode::Wreck); if (!FParse::Param(FCommandLine::Get(), TEXT("AltDebug"))) GAreScreenMessagesEnabled = false;
+	Save = Test.IsEmpty() ? UAltSave::Load() : NewObject<UAltSave>(this); AltInput::Load(Save); Drone->HomeM = Start.GetLocation() / 100; Drone->OnCrashed.AddDynamic(this, &AAltGameMode::Crashed); Drone->OnReplayHit.AddUObject(this, &AAltGameMode::Wreck); if (!FParse::Param(FCommandLine::Get(), TEXT("AltDebug"))) GAreScreenMessagesEnabled = false;
 	Director = GetWorld()->SpawnActor<AAltDirector>(); Mission = GetWorld()->SpawnActor<AAltMission>(); Sky = GetWorld()->SpawnActor<AAltWeather>(); Audio = GetWorld()->SpawnActor<AAltAudio>(); Audio->Bind(Drone, Director); Arms = GetWorld()->SpawnActor<AAltArms>(); Arms->Bind(Drone, Director, Audio);
 	Eye = GetWorld()->SpawnActor<ACameraActor>(); Eye->GetCameraComponent()->bConstrainAspectRatio = false; Eye->GetCameraComponent()->SetFieldOfView(62);
 	SetWeather(EAltWeather(FMath::Clamp(W, 0, 4))); SetQuality(Q >= 0 ? Q : Save->Quality); Drone->ResetFlight(Start);
 	if (Test.IsEmpty() || Test == TEXT("menu")) ShowMenu(); else if (Test.StartsWith(TEXT("gun")) || Test == TEXT("perfgun")) { Save->Craft = 1; StartMission(EAltMission::FreeFlight); Drone->ResetFlight(FortStart(62, 9)); } else { StartMission(EAltMission::FreeFlight); }
 }
-void AAltGameMode::EndPlay(const EEndPlayReason::Type R) { CloseMenu(); Super::EndPlay(R); }
+void AAltGameMode::EndPlay(const EEndPlayReason::Type R) { CloseMenu(); if (Front && FSlateApplication::IsInitialized()) FSlateApplication::Get().UnregisterInputPreProcessor(Front); AltInput::PlainClicks(false); Super::EndPlay(R); }
 
 // Three levels. High keeps full Lumen; Low swaps it for cheaper light and draws at a lower size before upscaling.
 void AAltGameMode::SetQuality(int32 Q)
@@ -73,7 +101,7 @@ void AAltGameMode::StartMission(EAltMission M)
 	APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC->SetViewTarget(Drone); PC->SetInputMode(FInputModeGameOnly()); PC->bShowMouseCursor = false; if (AAltHUD* H = Cast<AAltHUD>(PC->GetHUD())) H->Announce(AltMissionInfo(M).Name, 3);
 }
 void AAltGameMode::Restart() { StartMission(Mission_); }
-void AAltGameMode::Pause(bool bOn) { State = bOn ? EAltState::Paused : EAltState::Flying; GetWorld()->GetFirstPlayerController()->SetPause(bOn); Audio->bQuiet = bOn; if (bOn) Menu(int32(EAltPage::Pause)); else { CloseMenu(); APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC->SetInputMode(FInputModeGameOnly()); PC->bShowMouseCursor = false; if (Test.IsEmpty()) Save->Store(); } }
+void AAltGameMode::Pause(bool bOn) { if (bOn == (State == EAltState::Paused)) return; if (bOn) PausedFrom = State; State = bOn ? EAltState::Paused : PausedFrom; GetWorld()->GetFirstPlayerController()->SetPause(bOn); Audio->bQuiet = bOn; if (bOn) Menu(int32(EAltPage::Pause)); else { CloseMenu(); APlayerController* PC = GetWorld()->GetFirstPlayerController(); PC->SetInputMode(FInputModeGameOnly()); PC->bShowMouseCursor = false; if (Test.IsEmpty()) Save->Store(); } }
 void AAltGameMode::Crashed(float Speed) { SinceCrash = 0; Wreck(); if (State == EAltState::Flying) State = EAltState::Lost; }
 
 void AAltGameMode::ClearWreck() { for (UStaticMeshComponent* C : WreckBits) if (IsValid(C) && Director && Director->Debris) Director->Debris->Remove(C); WreckBits.Reset(); if (Smoke) { Smoke->DestroyComponent(); Smoke = nullptr; } Drone->HideModel(false); }
@@ -110,7 +138,7 @@ void AAltGameMode::KeepPace(float Dt)
 }
 void AAltGameMode::Tick(float Dt)
 {
-	Super::Tick(Dt); if (!Drone) return; KeepPace(Dt); if (SinceCrash >= 0) SinceCrash += Dt; if (Arms) for (AAltFort* F : Arms->Forts) if (F && F->Plan == 0) F->Wind(Drone->Wind); if (Arms && Sky) { double In = 0; if (const APlayerController* PC = GetWorld()->GetFirstPlayerController()) if (PC->PlayerCameraManager) for (const AAltRuins* R : Arms->Ruins) if (R) In = FMath::Max(In, R->Deep(PC->PlayerCameraManager->GetCameraLocation() / 100)); static bool bDeep = false; bDeep = bDeep ? In > 15 : In > 19; Sky->Shelter(FMath::Clamp(In / 8, 0.0, 1.0), bDeep); for (AAltRuins* R : Arms->Ruins) if (R) R->Daylight(bDeep && Weather_ != EAltWeather::Night && Mission_ != EAltMission::NightRaid); } if (Arms) { bool bIn = false; for (const AAltRuins* R : Arms->Ruins) bIn |= R && R->Within(Drone->State.Pos); if (bIn != Drone->bIndoors) { auto Set = [](const TCHAR* N, float V) { if (IConsoleVariable* C = IConsoleManager::Get().FindConsoleVariable(N)) C->Set(V, ECVF_SetByCode); }; Set(TEXT("r.Lumen.ScreenProbeGather.DownsampleFactor"), bIn ? 24 : 16); Drone->bIndoors = bIn; Arms->bNight = bIn || Weather_ == EAltWeather::Night || Mission_ == EAltMission::NightRaid; if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("r.EyeAdaptation.CachedLightingPreExposure"))) V->Set(bIn || Weather_ == EAltWeather::Night || Mission_ == EAltMission::NightRaid ? 3.f : 14.f, ECVF_SetByCode); } }
+	Super::Tick(Dt); if (!Drone) return; KeepPace(Dt); if (SinceCrash >= 0 && State != EAltState::Paused) SinceCrash += Dt; if (Arms) for (AAltFort* F : Arms->Forts) if (F && F->Plan == 0) F->Wind(Drone->Wind); if (Arms && Sky) { double In = 0; if (const APlayerController* PC = GetWorld()->GetFirstPlayerController()) if (PC->PlayerCameraManager) for (const AAltRuins* R : Arms->Ruins) if (R) In = FMath::Max(In, R->Deep(PC->PlayerCameraManager->GetCameraLocation() / 100)); static bool bDeep = false; bDeep = bDeep ? In > 15 : In > 19; Sky->Shelter(FMath::Clamp(In / 8, 0.0, 1.0), bDeep); for (AAltRuins* R : Arms->Ruins) if (R) R->Daylight(bDeep && Weather_ != EAltWeather::Night && Mission_ != EAltMission::NightRaid); } if (Arms) { bool bIn = false; for (const AAltRuins* R : Arms->Ruins) bIn |= R && R->Within(Drone->State.Pos); if (bIn != Drone->bIndoors) { auto Set = [](const TCHAR* N, float V) { if (IConsoleVariable* C = IConsoleManager::Get().FindConsoleVariable(N)) C->Set(V, ECVF_SetByCode); }; Set(TEXT("r.Lumen.ScreenProbeGather.DownsampleFactor"), bIn ? 24 : 16); Drone->bIndoors = bIn; Arms->bNight = bIn || Weather_ == EAltWeather::Night || Mission_ == EAltMission::NightRaid; if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("r.EyeAdaptation.CachedLightingPreExposure"))) V->Set(bIn || Weather_ == EAltWeather::Night || Mission_ == EAltMission::NightRaid ? 3.f : 14.f, ECVF_SetByCode); } }
 	if (Test == TEXT("crash"))
 	{
 		// photograph one crash: the hit, the parts, the smoke, the replay and the result
@@ -118,23 +146,23 @@ void AAltGameMode::Tick(float Dt)
 		static const float When[] = { 0.10f, 0.45f, 1.1f, 2.7f }; if (Stage >= 1 && Stage <= 4 && Drone->bCrashed && SinceCrash >= When[Stage - 1]) { Shot(FString::Printf(TEXT("c%d"), Stage)); ++Stage; Clock = 0; }
 		if (Stage == 5 && Drone->bReplay && Clock > 3) { Shot(TEXT("c5")); ++Stage; Clock = 0; } if (Stage == 6 && Clock > 5.8f) { Shot(TEXT("c6")); ++Stage; } if (Stage == 7 && State == EAltState::Result) { ++Stage; Clock = 0; } if (Stage == 8 && Clock > 3) { Shot(TEXT("c7")); ++Stage; Clock = 0; } if (Stage == 9 && Clock > 1) { ++Stage; UE_LOG(LogAlt, Display, TEXT("ALTTEST done")); FPlatformMisc::RequestExit(false); }
 	}
-	else if (Test == TEXT("zone")) RunZone(Dt); else if (Test.StartsWith(TEXT("ruins"))) { RunRuins(Dt); return; } else if (Test == TEXT("flow")) RunFlow(Dt); else if (Test.StartsWith(TEXT("guns"))) { RunGuns(Dt); return; } else if (!Test.IsEmpty() && Test != TEXT("menu")) { RunTest(Dt); return; }
-	APlayerController* PC = GetWorld()->GetFirstPlayerController(); auto Hit = [PC](const FKey& A, const FKey& B) { return PC->WasInputKeyJustPressed(A) || PC->WasInputKeyJustPressed(B); };
+	else if (Test == TEXT("zone")) RunZone(Dt); else if (Test.StartsWith(TEXT("ruins"))) { RunRuins(Dt); return; } else if (Test == TEXT("flow")) RunFlow(Dt); else if (Test.StartsWith(TEXT("keys"))) RunKeys(Dt); else if (Test == TEXT("sink")) RunSink(Dt); else if (Test.StartsWith(TEXT("guns"))) { RunGuns(Dt); return; } else if (!Test.IsEmpty() && Test != TEXT("menu")) { RunTest(Dt); return; }
+	APlayerController* PC = GetWorld()->GetFirstPlayerController(); auto Hit = [PC](EAltAct A) { return AltInput::Hit(PC, A); };
 	if (State == EAltState::Menu)
 	{
 		Clock += Dt; const double A = 0.6 + Clock * 0.018; const FVector C(1750, 850, 300), P = C + FVector(FMath::Cos(A) * 1250, FMath::Sin(A) * 1250, 130); Eye->SetActorLocationAndRotation(P * 100, ((C + FVector(0, 0, 20)) - P).Rotation() + FRotator(0, -13, 0));
 		if (Test == TEXT("menu")) { if (Clock > 7 && Stage == 0) { ++Stage; Shot(TEXT("menu")); } if (Clock > 8.5 && Stage == 1) { ++Stage; Shown->Go(EAltPage::Hangar); } if (Clock > 9.5 && Stage == 2) { ++Stage; Shot(TEXT("hangar")); } if (Clock > 11) { UE_LOG(LogAlt, Display, TEXT("ALTTEST done")); FPlatformMisc::RequestExit(false); } }
 		return;
 	}
-	if (State == EAltState::Paused) { if (Hit(EKeys::Escape, EKeys::Gamepad_Special_Right)) Pause(false); return; }
-	if (State == EAltState::Lost) { if (SinceCrash > 3.2 && !Drone->bReplay && !Drone->bReplayed) { ClearWreck(); Drone->StartReplay(); } if (SinceCrash > 2.0 && Drone->bReplayed || Hit(EKeys::SpaceBar, EKeys::Gamepad_FaceButton_Bottom) && SinceCrash > 0.6) Finish(false); if (Hit(EKeys::R, EKeys::Gamepad_Special_Right)) Restart(); return; }
+	if (State == EAltState::Paused) return; // Esc, P and Menu are handled in Key()
+	if (State == EAltState::Lost) { if (SinceCrash > 3.2 && !Drone->bReplay && !Drone->bReplayed) { ClearWreck(); Drone->StartReplay(); } if (SinceCrash > 2.0 && Drone->bReplayed || Hit(EAltAct::Skip) && SinceCrash > 0.6) Finish(false); if (Hit(EAltAct::Restart)) Restart(); return; }
 	if (State != EAltState::Flying) return;
 	if (Mission_ == EAltMission::FreeFlight)
 	{
 		// by hand at any time, and by itself at the fort: the wing cannot hover, so it gives way to the gun drone inside and takes over again outside
-		if (Hit(EKeys::Tab, EKeys::Gamepad_DPad_Left)) Swap(!Drone->Gun(), true); else if (const AAltFort* Fo = Save->Craft == 0 ? NearFort() : nullptr) { const FVector D = Drone->State.Pos - Fo->CentreM(); const double Far = D.Size2D(), In = -FVector::DotProduct(Drone->State.Vel, D.GetSafeNormal2D()), Early = 75 + FMath::Square(FMath::Max(0.0, In)) / 13; /* room to brake in */ const bool bNow = bInside ? (Far < 120 || Far < 290 && In > -2) && FMath::Abs(D.Z) < 100 : Far < Early && D.Z > -30 && D.Z < 60; if (bNow != bInside) { bInside = bNow; if (Drone->Gun() != bNow) Swap(bNow, false); } }
+		if (Hit(EAltAct::ChangeDrone)) Swap(!Drone->Gun(), true); else if (const AAltFort* Fo = Save->Craft == 0 ? NearFort() : nullptr) { const FVector D = Drone->State.Pos - Fo->CentreM(); const double Far = D.Size2D(), In = -FVector::DotProduct(Drone->State.Vel, D.GetSafeNormal2D()), Early = 75 + FMath::Square(FMath::Max(0.0, In)) / 13; /* room to brake in */ const bool bNow = bInside ? (Far < 120 || Far < 290 && In > -2) && FMath::Abs(D.Z) < 100 : Far < Early && D.Z > -30 && D.Z < 60; if (bNow != bInside) { bInside = bNow; if (Drone->Gun() != bNow) Swap(bNow, false); } }
 	}
-	if (Hit(EKeys::R, EKeys::Gamepad_Special_Left)) Restart(); else if (Hit(EKeys::Escape, EKeys::Gamepad_Special_Right)) Pause(true); else if (!Drone->Gun() && Hit(EKeys::F, EKeys::Gamepad_FaceButton_Right)) Mission->ReleasePod(); if (Mission->bDone && Mission_ != EAltMission::FreeFlight) Finish(true);
+	if (Hit(EAltAct::Restart)) Restart(); else if (!Drone->Gun() && Hit(EAltAct::DropPod)) Mission->ReleasePod(); if (Mission->bDone && Mission_ != EAltMission::FreeFlight) Finish(true);
 }
 
 void AAltGameMode::Shot(const FString& N) { FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("AltTests") / N + TEXT(".png"), true, false); }
@@ -163,6 +191,14 @@ void AAltGameMode::RunTest(float Dt)
 		if (At(5, 13)) { double Best = 1e9; for (TActorIterator<AActor> It(GetWorld()); It; ++It) if (It->ActorHasTag("Shard")) { const double D = FVector::Dist(It->GetActorLocation() / 100, FVector(0, 0, 150)); if (D < Best && It->GetActorScale3D().X > 0.45) { Best = D; Shard = *It; } } if (Shard) { const FVector P = Shard->GetActorLocation() / 100; Director->Send(P + FVector(0, 0, 40), FVector::UpVector, Shard, 40, 4); const FVector E = P + FVector(-330, -200, 130); Eye->SetActorLocationAndRotation(E * 100, (P - E).Rotation()); } }
 		if (At(6, 16.6f)) Shot(TEXT("i5_shard")); if (At(7, 18.4f)) Shot(TEXT("i6_break")); if (At(8, 21)) { Shot(TEXT("i7_fall")); UE_LOG(LogAlt, Display, TEXT("ALTTEST shard-hidden=%d debris=%d"), Shard && Shard->IsHidden(), Director->Debris->Live()); }
 		if (At(9, 22)) { for (TActorIterator<AActor> It(GetWorld()); It; ++It) if (It->ActorHasTag("Collapse")) { const FVector P = It->GetActorLocation() / 100 + FVector(0, 0, 330), E = P + FVector(-750, -420, 60); Eye->SetActorLocationAndRotation(E * 100, (P - E).Rotation()); } } if (At(10, 23.5f)) { for (TActorIterator<AActor> It(GetWorld()); It; ++It) if (It->ActorHasTag("Collapse")) { Director->CollapsePeak(*It); break; } } if (At(11, 26)) Shot(TEXT("i8_collapse")); if (At(12, 28)) { UE_LOG(LogAlt, Display, TEXT("ALTTEST collapse debris=%d"), Director->Debris->Live()); Done(); } return;
+	}
+	if (Test == TEXT("poster"))
+	{
+		// one still for the title screen: a drone close by on the right, a moon breaking on the mountain behind it, nothing on the left
+		static FVector E(-930, -760, 400), To(-330, -100, 330); const FVector F = (To - E).GetSafeNormal(), R = FVector(-F.Y, F.X, 0).GetSafeNormal(), U = FVector::CrossProduct(F, R);
+		if (Stage == 0) { if (Clock < 1.5f) return; ++Stage; Clock = 0; Director->Difficulty = 0; GetWorld()->GetFirstPlayerController()->GetHUD()->bShowHUD = false; GetWorld()->GetFirstPlayerController()->SetViewTarget(Eye); Eye->SetActorLocationAndRotation(E * 100, F.Rotation()); FHitResult H; const FVector Hit = FVector(-200, -200, 0); if (GetWorld()->LineTraceSingleByChannel(H, FVector(Hit.X, Hit.Y, 1600) * 100, FVector(Hit.X, Hit.Y, -600) * 100, ECC_WorldStatic)) Director->Send(H.ImpactPoint / 100, H.ImpactNormal, H.GetActor(), 45, 6); }
+		Drone->bHeld = false; const FVector P = E + F * (12.5 + Clock * 0.05) + R * 3.6 - U * 1.1; const FRotator Pose = (FRotationMatrix::MakeFromX(F * 0.75 + R * 0.62 + FVector(0, 0, 0.10)).ToQuat() * FRotator(0, 0, 24).Quaternion()).Rotator(); Drone->ResetFlight(FTransform(Pose, P * 100), 0); Drone->bHeld = true;
+		if (At(1, 4)) Shot(TEXT("p1")); if (At(2, 6.6f)) Shot(TEXT("p2")); if (At(3, 7.4f)) Shot(TEXT("p3")); if (At(4, 8.6f)) Shot(TEXT("p4")); if (At(5, 10)) Shot(TEXT("p5")); if (At(6, 11)) Done(); return;
 	}
 	if (Test == TEXT("tunnel"))
 	{

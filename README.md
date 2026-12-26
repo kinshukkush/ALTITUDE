@@ -9,28 +9,15 @@ A realistic flight game for Mac. You fly a delta-wing drone between mountains th
 ## Play
 Open the DMG and drag ALTITUDE to Applications. To make the DMG, run `BUILD=1 Tools/dmg.sh`. For Windows and other details see [docs/installers.md](docs/installers.md).
 
-| | Keyboard | Gamepad |
+| | Keyboard, mouse, trackpad | Gamepad |
 | --- | --- | --- |
-| Roll, pitch (S is nose up) | A D, W S | right stick |
-| Rudder | Q E | left stick |
+| Steer the wing | swipe, or A D and W S (S is nose up) | right stick |
 | Throttle | Shift, Ctrl | left stick |
-| Camera: chase, nose, cinematic | C | Y |
-| Assisted or manual | M | X |
-| Release pod | F | B |
-| Pause, restart, skip replay | Esc, R, Space | Start, Back, A |
+| Fly the gun drone | W A S D, Space up, X down | left stick, RB up, LB down |
+| Aim, guns, rocket | swipe, left click, right click | right stick, RT, A |
+| Pause, resume, back | Esc or P | Menu |
 
-Gun drone, near the Dark Ruins or chosen in the menu:
-
-| | Keyboard and mouse | Gamepad |
-| --- | --- | --- |
-| Move | W A S D | left stick |
-| Up, down | Space or Shift, X | right, left shoulder |
-| Aim | mouse, arrows, Q E | right stick |
-| Guns | left button or J | right trigger |
-| Rocket | right button, K or F | A |
-| Zoom | Z | left trigger |
-| Night vision, torch | N, L | pad up, pad down |
-| Change aircraft | Tab | pad left |
+All of them: [docs/controls.md](docs/controls.md).
 
 ## What is in it
 - Free flight and six missions: ring run, scan the ruin, sensor pod, rescue beacon, collapsing peak, night raid.

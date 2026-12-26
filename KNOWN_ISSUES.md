@@ -1,6 +1,8 @@
 # Known issues
 
 ## Open
+- **Trackpad, mouse and gamepad were only tested by injected events,** never by hand. The strength of the mouse on the wing is a first guess.
+- **Sensitivity, inverted pitch and changed keys have no page yet.** They work and are saved, but only the code can set them.
 - **Explosions still dip.** On High the slowest 1% of frames run at 47 to 53 fps. The fort under constant fire is right at 60 on average, with nothing to spare.
 - **Large rubble passes through the added cliffs** and lands on the mountain behind them. That is on purpose, see [HANDOFF.md](HANDOFF.md).
 - **Some cliff bands look too straight** from close by, above all on the Massif's middle slope.
@@ -24,6 +26,9 @@
 - `project.yaml` came from the studio template and is not set up for this project.
 
 ## Traps for developers
+- Unreal hands over the right stick with its up and down swapped. Read sticks only through `AltInput::Stick`.
+- Key presses are lost without a real window: with `-nullrhi` the viewport has no size. `Tools/keys.sh` uses a hidden window.
+- Unreal gives keys to the focused widget, and a click can leave none. Keys that must always work go through `AAltGameMode::Key`.
 - A level cannot be deleted and made again in one Unreal session. Use `Tools/world3.sh`, which removes the old file first.
 - Unreal writes the full path of the source file into every imported picture. Run `Tools/Unreal/clean_paths.py` before a commit; `Tools/repo_check.sh` finds the rest.
 - `dmgbuild` ignores a full disk image. Keep the spare size in `Tools/Mac/dmg_settings.py`, and do not hide the `.app` ending: that breaks the signature.

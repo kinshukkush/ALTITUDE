@@ -68,6 +68,7 @@ public:
 	void Barrel(int32 Side, FVector& AtM, FVector& Dir) const; void TubeEnd(int32 Tube, FVector& AtM, FVector& Dir) const; void Kick(int32 Side) { Recoil[Side & 1] = 1; }
 	void Hurt(double Amount, const FVector& From); void SetNightVision(bool bOn); void AimAt(const FVector& PointM);
 	void Rim(const FVector& ToLight, float Power, const FLinearColor& Tint); // a thin edge light from the moon or a low sun; 0 turns it off
+	bool bMouseFly = false; double MouseYaw = 0, MousePitch = 0; FVector2D MouseStick = FVector2D::ZeroVector; // the wing under mouse or trackpad: where the pilot points, radians
 	bool bTight = false;   // the autopilot is following a fixed path through a narrow place, so it must not climb away from walls
 	bool bIndoors = false; // set by the game: inside the ruins a relay at the door carries the radio, and there is no wind
 	bool bNightSky = false; // set by the weather: how strong the lamps have to be

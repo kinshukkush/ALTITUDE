@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.1, 2026-12-26, controls
+- The delta wing can be steered with mouse or trackpad: swipe, and it flies to an amber ring.
+- Esc pauses and resumes everywhere, also during a crash and its replay, and goes one page back in menus. P does the same. On a gamepad Menu does it, and B goes back in menus.
+- Ctrl also makes the gun drone go down. On a Mac, Ctrl and a click no longer counts as a right click in the game.
+- All controls are in one table, with changed keys, sensitivity and inverted pitch in the saved file. The settings page for them is still to come.
+- `Tools/keys.sh` presses every key and button on both drones in every mission.
+- The DMG can be cut in two for GitHub: `SPLIT=1 Tools/dmg.sh`.
+
+Fixed:
+- Gun drone: X did nothing while Shift was held, because Shift secretly also meant "up". Shift no longer does anything there.
+- The right stick was upside down on both drones, because Unreal turns it over. Pushing up aimed down.
+- After a click beside the menu, Esc and the arrow keys did nothing.
+- The title menu was taller than the window, so Hangar and Quit could not be seen.
+- F no longer fires rockets on the gun drone. It was never listed; use right click or K.
+
 ## 0.3.0, 2026-12-26, rock and mountains
 The level before this is kept as `L_Archipelago2`.
 - Cliffs, ledges and boulders from Megascans scans on every island: 2,675 cliffs, 461 outcrops, 4,340 boulders, tinted to match the stone they stand on.

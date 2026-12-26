@@ -9,6 +9,7 @@ Tools/test.sh             # rule and physics tests, no window
 Tools/logic.sh fly flow mission1   # scripted flights, no graphics (mission1 to mission6, ruins, guns, zone)
 Tools/world3.sh           # build the level again from its scripts
 Tools/views.sh name       # ten pictures from fixed places, for before and after
+Tools/keys.sh             # every key and button on both drones; add "app" for the packaged game
 Tools/package.sh          # make Packaged/Development/ALTITUDE.app
 Tools/perf.sh "label|"    # measure the packaged app at 1080p, with nothing else running
 BUILD=1 Tools/dmg.sh      # Shipping build and Mac DMG; Windows is in docs/installers.md

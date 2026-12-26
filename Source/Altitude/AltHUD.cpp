@@ -83,6 +83,8 @@ void AAltHUD::DrawHUD()
 	if (!D->bCrashed)
 	{
 		if (D->Gun()) Sight(*G); else if (bNose) Horizon(*D); else { Seg(Cx - 14 * U, H * 0.5f, Cx - 5 * U, H * 0.5f, Dim); Seg(Cx + 5 * U, H * 0.5f, Cx + 14 * U, H * 0.5f, Dim); }
+		// under mouse or trackpad the wing flies to this ring
+		if (!D->Gun() && D->bMouseFly && D->Controls.bAssisted) { const FVector Dir(FMath::Cos(D->MouseYaw) * FMath::Cos(D->MousePitch), FMath::Sin(D->MouseYaw) * FMath::Cos(D->MousePitch), FMath::Sin(D->MousePitch)), P = Project((D->State.Pos + Dir * 900) * 100, false); if (P.Z > 0) for (int32 K = 0; K < 16; ++K) { const float X0 = K * PI / 8, X1 = X0 + PI / 8; Seg(P.X + FMath::Cos(X0) * 15 * U, P.Y + FMath::Sin(X0) * 15 * U, P.X + FMath::Cos(X1) * 15 * U, P.Y + FMath::Sin(X1) * 15 * U, Amber, 2); } }
 		Tape(Cx - 420 * U, (D->Gun() ? D->State.Vel.Size() : D->State.Airspeed) * 3.6f, 10, 2.2f, true, D->Gun() ? TEXT("SPEED") : TEXT("AIRSPEED"), TEXT("km/h"));
 		Tape(Cx + 420 * U, D->AltitudeM(), 20, 0.9f, false, TEXT("ALTITUDE"), TEXT("m"));
 		// heading

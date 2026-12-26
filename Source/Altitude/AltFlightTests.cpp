@@ -1,4 +1,6 @@
 #include "AltFlightModel.h"
+#include "AltInput.h"
+#include "AltSave.h"
 #include "Misc/AutomationTest.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
@@ -150,5 +152,18 @@ bool FAltStackTest::RunTest(const FString&)
 	// a wall of twelve courses with staggered joints
 	FAltStack S; for (int32 K = 0; K < 12; ++K) for (int32 I = 0; I < 10; ++I) { FAltStack::FPart P; P.At = FVector(I * 1.1 + (K & 1) * 0.55, 0, (K + 0.5) * 0.55); P.Half = FVector(.55, .4, .275); P.bGround = K == 0; S.Parts.Add(P); } S.Join(); TestEqual(TEXT("a whole wall stands"), S.Loose().Num(), 0);
 	S.Parts[54].bThere = false; TestEqual(TEXT("one missing block brings nothing down"), S.Loose().Num(), 0); for (int32 I = 0; I < 10; ++I) S.Parts[20 + I].bThere = false; const int32 Fell = S.Loose().Num(); AddInfo(FString::Printf(TEXT("with one course cut out, %d parts fall"), Fell)); TestEqual(TEXT("everything above a cut falls"), Fell, 89); return true;
+}
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FAltBindTest, "Altitude.Input.KeysCanBeChanged", AltFlags)
+bool FAltBindTest::RunTest(const FString&)
+{
+	using namespace AltInput; const TArray<FAltBind>& D = Defaults(); UAltSave* S = NewObject<UAltSave>(); FString From;
+	// as shipped, no key does two things on the same aircraft
+	for (int32 I = 0; I < D.Num(); ++I) for (int32 J = I + 1; J < D.Num(); ++J) { if (EAltAct(J) == EAltAct::Skip || D[I].For != EAltFor::Both && D[J].For != EAltFor::Both && D[I].For != D[J].For) continue; for (const FKey& A : { D[I].Key, D[I].Alt, D[I].Pad }) for (const FKey& B : { D[J].Key, D[J].Alt, D[J].Pad }) if (A.IsValid()) TestFalse(FString::Printf(TEXT("%s and %s share %s"), D[I].Name, D[J].Name, *Label(A)), A == B); }
+	Reset(S); TestTrue(TEXT("a free key is taken"), Rebind(EAltAct::Down, EKeys::V, S, From) && Is(EAltAct::Down, EKeys::V) && !Is(EAltAct::Down, EKeys::X) && From.IsEmpty());
+	TestTrue(TEXT("a used key changes places"), Rebind(EAltAct::Camera, EKeys::N, S, From) && Is(EAltAct::Camera, EKeys::N) && Is(EAltAct::NightVision, EKeys::C) && From == TEXT("Night vision"));
+	TestTrue(TEXT("the other aircraft keeps its key"), Rebind(EAltAct::RollLeft, EKeys::Z, S, From) && Is(EAltAct::Zoom, EKeys::Z)); TestFalse(TEXT("a fixed second key cannot be taken"), Rebind(EAltAct::Camera, EKeys::P, S, From));
+	TestTrue(TEXT("pad buttons change apart from keys"), Rebind(EAltAct::Down, EKeys::Gamepad_RightShoulder, S, From) && Is(EAltAct::Up, EKeys::Gamepad_LeftShoulder) && Is(EAltAct::Down, EKeys::V)); TestFalse(TEXT("a stick is not a button"), Rebind(EAltAct::Down, EKeys::Gamepad_LeftX, S, From));
+	S->MouseSense = 2; S->bInvertPitch = true; Load(S); TestTrue(TEXT("all of it comes back from the saved file"), Is(EAltAct::Down, EKeys::V) && Is(EAltAct::Camera, EKeys::N) && Is(EAltAct::Up, EKeys::Gamepad_LeftShoulder) && Tuning().Mouse == 2 && Tuning().bInvertPitch);
+	Reset(S); Load(NewObject<UAltSave>()); TestTrue(TEXT("reset brings the usual keys back"), Is(EAltAct::Down, EKeys::X) && Is(EAltAct::Camera, EKeys::C) && !Tuning().bInvertPitch); return true;
 }
 #endif

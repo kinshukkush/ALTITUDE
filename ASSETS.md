@@ -16,7 +16,7 @@
 | App icon and DMG picture | `ArtSource/Icon`, `Build` | made here by `Tools/Art/icon.py` | the project's own |
 | Uncut Grass, Grass And Rubble, Grassy Soil (Quixel Megascans) | `Content/Fab` | Fab, downloaded by the owner | OPEN: believed Fab Standard Licence, confirm on the Fab pages |
 | Black Locust saplings | `Content/Fab`, not used in the level | Fab, downloaded by the owner | OPEN: same |
-| Saira typeface | `Website`, loaded from Google Fonts | [Google Fonts](https://fonts.google.com/specimen/Saira) | SIL Open Font License |
+| Saira typeface | `Website` and `docs/ui-mockup`, loaded from Google Fonts; not in the game yet | [Google Fonts](https://fonts.google.com/specimen/Saira) | SIL Open Font License |
 | Snow normal map | `ArtSource/Made` | made here | the project's own |
 | rock_face_03, aerial_grass_rock, coast_sand_rocks_02 textures | `ArtSource/PolyHaven`, `Content/World/Textures` | [Poly Haven](https://polyhaven.com/a/rock_face_03) | CC0 1.0 |
 | Sound effects | `ArtSource/Audio/S_*.wav` | made here by `Tools/Art/sounds.py` | the project's own |
