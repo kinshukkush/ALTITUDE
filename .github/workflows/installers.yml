@@ -29,7 +29,7 @@ jobs:
     runs-on: [self-hosted, macOS, unreal]
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           lfs: true
           clean: false   # keeps the Fab files and Unreal's caches from the last run
@@ -50,7 +50,7 @@ jobs:
     runs-on: [self-hosted, Windows, unreal]
     timeout-minutes: 300
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           lfs: true
           clean: false

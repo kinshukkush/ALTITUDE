@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: No secrets, computer paths, Fab files or stray large files
         run: bash Tools/repo_check.sh
       - name: Shell scripts can be read
@@ -36,7 +36,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: A computer without Unreal is told what is missing
         shell: powershell
         run: |

@@ -30,10 +30,11 @@ Pictures go to `Saved/AltTests`. Fly a mission several times with `TAG=_a`, `TAG
 | `zone` | PASSED, 4 of 4 |
 | `flow`, `tunnel` and `ruinsnight` in the packaged app | PASSED: 14 of 14, 1 of 1, 9 of 9. `flow` needs `LIMIT=330` there |
 | Ten fixed views before and after, fog, dusk, night, a moon strike | looked at |
+| Fresh copy from GitHub | PASSED: 1,364 files, three large files compared and identical. The game itself was not built from it |
 | Shipping build and DMG | PASSED: all files and the signature match, and the game started from the DMG and drew its menu |
 | DMG on another Mac, notarising | NOT TESTED |
 | Windows EXE of the real game | BLOCKED: needs a Windows PC with Unreal |
-| Windows packer with a stand-in game | runs on GitHub on every push, see `Checks` there |
+| Windows packer with a stand-in game, on a GitHub Windows computer | PASSED: ZIP and installer made, installed with identical data, removed again. Runs on every push |
 | Keyboard, mouse, gamepad, sound and difficulty, by a person | NOT TESTED |
 
 ### Speed, version 0.3.0
