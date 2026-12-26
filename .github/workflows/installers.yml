@@ -1,0 +1,62 @@
+# Builds the Mac DMG and the Windows EXE. Started by hand: Actions > Installers > Run workflow.
+# Unreal Engine is far too large for GitHub's own computers, and may not be shared through them. So this runs on your own Mac and
+# your own Windows PC, set up once as self-hosted runners with the labels below. The steps are in docs/installers.md.
+name: Installers
+on:
+  workflow_dispatch:
+    inputs:
+      mac:
+        description: Build the Mac DMG
+        type: boolean
+        default: true
+      windows:
+        description: Build the Windows EXE
+        type: boolean
+        default: true
+      config:
+        description: Kind of build
+        type: choice
+        options: [Shipping, Development]
+        default: Shipping
+permissions:
+  contents: read
+concurrency:
+  group: installers
+jobs:
+  mac:
+    if: ${{ inputs.mac }}
+    name: Mac DMG
+    runs-on: [self-hosted, macOS, unreal]
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          clean: false   # keeps the Fab files and Unreal's caches from the last run
+      - name: Fab files
+        run: '[ -n "${ALTITUDE_FAB:-}" ] && rsync -a "$ALTITUDE_FAB/" Content/; Tools/fab.sh check'
+      - name: Tests
+        run: Tools/build.sh && Tools/test.sh | tee tests.txt && ! grep -qE "Result=\{?Fail" tests.txt
+      - name: DMG
+        run: BUILD=1 Tools/dmg.sh ${{ inputs.config }}
+        env:
+          SIGN_ID: ${{ secrets.MAC_SIGN_ID }}
+          NOTARY: ${{ secrets.MAC_NOTARY_PROFILE }}
+      - name: Where it is
+        run: '(echo "### Mac"; echo "On the Mac, in $PWD/Packaged"; echo "\`\`\`"; cat Packaged/*.sha256; echo "\`\`\`") >> "$GITHUB_STEP_SUMMARY"'
+  windows:
+    if: ${{ inputs.windows }}
+    name: Windows EXE
+    runs-on: [self-hosted, Windows, unreal]
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          clean: false
+      - name: Game, ZIP and installer
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File Tools\Windows\package.ps1 -Config ${{ inputs.config }}; exit $LASTEXITCODE
+      - name: Where it is
+        shell: powershell
+        run: '"### Windows`nOn the PC, in $PWD\Packaged\Windows`n``````", (Get-Content Packaged\Windows\*.sha256), "``````" | Out-File $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8'

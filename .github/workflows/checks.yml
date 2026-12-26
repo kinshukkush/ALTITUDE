@@ -1,0 +1,67 @@
+# Quick checks on every push. They need no Unreal Engine, so GitHub's own computers can run them.
+name: Checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  repository:
+    name: Files and scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: No secrets, computer paths, Fab files or stray large files
+        run: bash Tools/repo_check.sh
+      - name: Shell scripts can be read
+        run: for f in Tools/*.sh; do bash -n "$f"; done
+      - name: Python scripts can be read
+        run: python3 -m compileall -q Tools
+      - name: Settings files can be read
+        run: |
+          python3 - <<'PY'
+          import json, glob, xml.dom.minidom
+          json.load(open('Altitude.uproject'))
+          for f in glob.glob('ArtSource/**/*.json', recursive=True): json.load(open(f))
+          xml.dom.minidom.parse('Tools/Mac/altitude.entitlements'); print('OK')
+          PY
+  windows-packer:
+    name: Windows packer, with a stand-in game
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: A computer without Unreal is told what is missing
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File Tools\Windows\package.ps1 -CheckOnly
+          if ($LASTEXITCODE -ne 2) { throw "expected code 2, got $LASTEXITCODE" }
+          exit 0
+      - name: Inno Setup
+        shell: powershell
+        run: if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+      - name: ZIP and installer from a stand-in game
+        shell: powershell
+        run: |
+          git lfs pull --include "Build/Windows/Application.ico"
+          New-Item stand\Altitude\Content\Paks -ItemType Directory -Force | Out-Null
+          Copy-Item "$env:SystemRoot\System32\where.exe" stand\Altitude.exe
+          $b = New-Object byte[] 5000000; (New-Object Random 1).NextBytes($b); [IO.File]::WriteAllBytes("$PWD\stand\Altitude\Content\Paks\Altitude-Windows.pak", $b)
+          powershell -NoProfile -ExecutionPolicy Bypass -File Tools\Windows\package.ps1 -Payload "$PWD\stand"
+          if ($LASTEXITCODE) { throw "packer failed with $LASTEXITCODE" }
+      - name: The installer installs, and removes itself
+        shell: powershell
+        run: |
+          $s = Get-ChildItem Packaged\Windows\*-setup.exe | Select-Object -First 1; $d = "$env:RUNNER_TEMP\game"
+          Start-Process $s.FullName -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/CURRENTUSER', "/DIR=$d" -Wait
+          if (-not (Test-Path "$d\ALTITUDE.exe")) { throw 'not installed' }
+          $a = (Get-FileHash "$d\Altitude\Content\Paks\Altitude-Windows.pak").Hash; $b = (Get-FileHash stand\Altitude\Content\Paks\Altitude-Windows.pak).Hash; if ($a -ne $b) { throw 'the installed data differs' }
+          Start-Process "$d\unins000.exe" -ArgumentList '/VERYSILENT' -Wait; Start-Sleep 3
+          if (Test-Path "$d\ALTITUDE.exe") { throw 'not removed' }
+          Get-ChildItem Packaged\Windows | Format-Table Name, Length
