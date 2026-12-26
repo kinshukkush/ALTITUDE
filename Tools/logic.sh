@@ -1,0 +1,4 @@
+#!/bin/bash
+# Fly missions on autopilot with no graphics, faster than real time. Usage: Tools/logic.sh mission1 [mission2 ...]
+R="$(cd "$(dirname "$0")/.." && pwd)"; UE="${UE_ROOT:-$(cat "$R/.ue_root" 2>/dev/null)}"; mkdir -p "$R/Saved/Logs"
+for T in "$@"; do ( L="$R/Saved/Logs/logic_$T$TAG.log"; "$UE/Engine/Binaries/Mac/UnrealEditor-Cmd" "$R/Altitude.uproject" -game -nullrhi -nosound -unattended -UseFixedTimeStep -FPS=60 -AltTest=$T $EXTRA -stdout -FullStdOutLogOutput > "$L" 2>&1 & G=$!; ( sleep ${LIMIT:-80}; kill $G 2>/dev/null ) & W=$!; disown $W; wait $G 2>/dev/null; pkill -P $W 2>/dev/null; kill $W 2>/dev/null; echo "== $T"; grep -E "ALTTEST|Crash at|Mission step|Fatal|Assertion" "$L" | sed 's/^\[[^]]*\]\[[^]]*\]LogAlt: Display: //' | cut -c1-200 | tail -${LINES_:-9}; grep -q "ALTTEST done" "$L" || echo "ALTTEST DID NOT FINISH: count this run as FAILED" ) & done; wait

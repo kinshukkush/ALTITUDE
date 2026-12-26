@@ -1,0 +1,12 @@
+"""Cut a copy of the airframe into hull and two wings for the crash. Reads UAV_DeltaWing.glb, never writes to it."""
+import json, struct, os, numpy as np
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'); b = open(R+'/UAV_DeltaWing.glb', 'rb').read(); k = struct.unpack('<I', b[12:16])[0]; g = json.loads(b[20:20+k]); o = 28+k; T = {5126: '<f4', 5125: '<u4', 5123: '<u2'}; N = dict(SCALAR=1, VEC2=2, VEC3=3, VEC4=4)
+def get(i): a = g['accessors'][i]; v = g['bufferViews'][a['bufferView']]; n = N[a['type']]; assert not v.get('byteStride'); return np.frombuffer(b, T[a['componentType']], a['count']*n, o+v.get('byteOffset', 0)+a.get('byteOffset', 0)).reshape(-1, n)
+m = next(x for x in g['meshes'] if x['name'] == 'UAV_Airframe')['primitives'][0]; A = m['attributes']; V, Nn, U, t = get(A['POSITION']), get(A['NORMAL']), get(A['TEXCOORD_0']), get(m['indices']).reshape(-1, 3).astype(np.uint32); mid = V[t].mean(1)
+rag = 0.33+0.05*np.sin(mid[:, 0]*23)+0.03*np.sin(mid[:, 0]*61+1); part = np.where(mid[:, 2] < -rag, 1, np.where(mid[:, 2] > rag, 2, 0)); os.makedirs(R+'/ArtSource/Wreck', exist_ok=True)
+for i, n in enumerate(('SM_Wreck_Hull', 'SM_Wreck_WingL', 'SM_Wreck_WingR')):
+    q = t[part == i]; q = np.concatenate([q, q[:, ::-1]]); u, inv = np.unique(q, return_inverse=True); bl = [V[u].astype('<f4'), Nn[u].astype('<f4'), U[u].astype('<f4'), inv.reshape(-1).astype('<u4')]; blob = b''; views = []
+    for x in bl: y = x.tobytes(); views.append(dict(buffer=0, byteOffset=len(blob), byteLength=len(y))); blob += y
+    acc = [dict(bufferView=j, componentType=5126, count=len(u), type=ty) for j, ty in enumerate(('VEC3', 'VEC3', 'VEC2'))]+[dict(bufferView=3, componentType=5125, count=len(bl[3]), type='SCALAR')]; acc[0].update(min=V[u].min(0).tolist(), max=V[u].max(0).tolist())
+    j = json.dumps(dict(asset=dict(version='2.0'), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(mesh=0, name=n)], materials=[dict(name='Body')], meshes=[dict(name=n, primitives=[dict(attributes=dict(POSITION=0, NORMAL=1, TEXCOORD_0=2), indices=3, material=0)])], accessors=acc, bufferViews=views, buffers=[dict(byteLength=len(blob))])).encode(); j += b' '*(-len(j) % 4)
+    open(f'{R}/ArtSource/Wreck/{n}.glb', 'wb').write(struct.pack('<4sII', b'glTF', 2, 28+len(j)+len(blob))+struct.pack('<II', len(j), 0x4E4F534A)+j+struct.pack('<II', len(blob), 0x004E4942)+blob); print(n, len(q), 'triangles')
